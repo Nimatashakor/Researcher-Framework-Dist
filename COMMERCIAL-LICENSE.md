@@ -2,12 +2,12 @@
 
 `Researcher Framework` (`Researcher-Framework-Dist` / `Researcher-Framework-Dev`) is free for **personal, educational, academic, and non-profit research use** with attribution under the terms in [`LICENSE`](LICENSE) (`PolyForm-Noncommercial-1.0.0` for software and `CC-BY-NC-4.0` for documentation/skills).
 
-If you or your organization wish to use `ResearcherArchitecture` in a **commercial context**—such as:
+If you or your organization wish to use `Researcher Framework` (`Researcher-Framework-Dist` compiled binaries or `Researcher-Framework-Dev` private engine source) in a **commercial context**—such as:
 
 - Internal R&D, optimization, or engineering workflows at a for-profit company,
 - Proprietary quantitative trading, financial modeling, or commercial investment operations,
 - Paid client consulting or commercial software/SaaS products, or
-- Removing source-attribution / non-commercial restrictions in proprietary derivatives,
+- Full engine source-code access (`Researcher-Framework-Dev`) or removing non-commercial / attribution restrictions in proprietary derivatives,
 
 a separate **Commercial License** is available directly from the author.
 

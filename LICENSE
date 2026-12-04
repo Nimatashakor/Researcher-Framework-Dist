@@ -1,4 +1,4 @@
-# Researcher Framework License & Attribution Notice
+# Researcher Framework Dist — License & Attribution Notice
 
 SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 AND CC-BY-NC-4.0
 
@@ -7,38 +7,52 @@ Required Notice: Copyright (c) 2025-2026 Dr. Nima Tashakor (https://github.com/N
 
 ---
 
-## 1. Non-Commercial Dual Licensing (Complete Repository Scope)
+## 1. Non-Commercial Dual Licensing (Public Distribution Scope)
 
-Except for the third-party MIT component noted in Section 3, all files in `Researcher Framework` (`Researcher-Framework-Dist` / `Researcher-Framework-Dev`) are licensed under the following standard non-commercial licenses:
+Except for the third-party MIT component noted in Section 5, all files in **`Researcher Framework Dist`** (`Researcher-Framework-Dist`) are licensed under the following standard non-commercial licenses:
 
-1. **Software, Scripts, Web UI Code, and Build Configuration**  
-   (`src/`, `tests/`, `configs/`, `research/web/` [excluding `research/web/vendor/`], `research/sync/`, `catalog.sh`, `init_project.py`, `pyproject.toml`)  
+1. **Compiled Engine Binaries, Scripts, Hooks, Type Stubs, and Configuration**  
+   (`vendor/wheels/`, `typings/`, `catalog.sh`, `catalog.ps1`, `catalog.cmd`, `tools/`, `.github/hooks/`, `configs/`, `.vscode/`, `pyproject.toml`, and embedded web/template assets inside `research_arch/_assets/resources.zip` excluding the third-party component in Section 5)  
    Licensed under the **PolyForm Noncommercial License 1.0.0** (`PolyForm-Noncommercial-1.0.0`).  
    Canonical license text: https://polyformproject.org/licenses/noncommercial/1.0.0/  
    SPDX registry entry: https://spdx.org/licenses/PolyForm-Noncommercial-1.0.0.html
 
-2. **Documentation, Agent Role Skills, Schemas, Data Templates, and Diagrams**  
-   (`docs/`, `skills/`, `.agents/skills/`, `research/schema.json`, `research/templates/`, `research/*.json`, `research/current/`, `CITATION.cff`, `**/*.md`, `**/*.svg`)  
+2. **Documentation, Agent Role Skills, Custom Agents, Schemas, and Embedded Manuals**  
+   (`README.md`, `AGENTS.md`, `.agents/skills/`, `.github/skills/`, `.github/agents/`, `.github/copilot-instructions.md`, `skills/`, embedded manuals/schemas inside `research_arch/_assets/resources.zip`, `CITATION.cff`, `**/*.md`)  
    Licensed under the **Creative Commons Attribution-NonCommercial 4.0 International License** (`CC-BY-NC-4.0`).  
    Canonical license text: https://creativecommons.org/licenses/by-nc/4.0/legalcode
 
 ### Informational Summary of Non-Commercial Rights & Attribution (Governed by Canonical License Texts)
 *(The summary below is provided for convenience and does not modify the canonical `PolyForm-Noncommercial-1.0.0` or `CC-BY-NC-4.0` license terms linked above.)*
 
-You may download, use, copy, modify, adapt, and redistribute this repository for **non-commercial purposes**—including academic research, university teaching, student projects, public non-profit scientific benchmarks, and personal experimentation—provided that you:
+You may download, install, use, copy, and share this starter distribution for **non-commercial purposes**—including academic research, university teaching, student projects, public non-profit scientific benchmarks, and personal experimentation—provided that you:
 
-1. **Preserve this `LICENSE` file and the `Required Notice:` line above** in all copies, forks, or redistributions;
+1. **Preserve this `LICENSE` file and the `Required Notice:` line above** in all copies, forks, templates, or redistributions;
 2. **Provide clear attribution** to **Dr. Nima Tashakor** (`https://github.com/Nimatashakor/Researcher-Framework-Dist`) and cite the repository and foundational works in [`CITATION.cff`](CITATION.cff) in academic publications; and
-3. **Indicate modifications** on adapted documentation/skills as required by `CC-BY-NC-4.0` § 3(a)(1)(B).
+3. **Indicate modifications** on adapted documentation, prompts, or role skills as required by `CC-BY-NC-4.0` § 3(a)(1)(B).
 
 ---
 
-## 2. Commercial Usage & Dual-Licensing Requests
+## 2. Compiled Binary Distribution & Restrictions
+
+- The `research-arch` wheels in `vendor/wheels/` (`*.whl` containing native `.so` / `.pyd` binaries and embedded assets) are distributed in **compiled binary form only**. This public distribution grants no right or license to receive the private core engine source code (`Researcher-Framework-Dev`).
+- Reverse engineering, decompiling, disassembling, attempting to extract engine source code from compiled binaries, or removing license/attribution notices to circumvent non-commercial terms is prohibited (except strictly to the extent permitted by non-waivable mandatory applicable law).
+
+---
+
+## 3. Your Research Code & Scientific Outputs
+
+- Your own domain adapters, candidate method implementations authored under `src/<your_pkg>/`, your datasets, and your non-commercial scientific papers or experiment outputs remain yours.
+- Using this framework or its compiled runtime cleanly requires compliance with the non-commercial terms above (including attribution and citing [`CITATION.cff`](CITATION.cff) in published academic work). Any commercial deployment or for-profit R&D workflow using `Researcher Framework` requires a separate commercial license.
+
+---
+
+## 4. Commercial Usage & Source-Access Licensing Requests
 
 **Commercial use is NOT permitted under the default non-commercial licenses above.**  
-This restriction applies to (without limitation) internal corporate R&D, proprietary product development, commercial trading or quantitative fund deployment, paid consulting deliverables, commercial SaaS/hosted services, or any revenue-generating business activity.
+This restriction applies to (without limitation) internal corporate R&D, proprietary product development, commercial trading or quantitative fund deployment, paid client consulting, commercial SaaS/hosted services, or any revenue-generating business activity.
 
-To request a separate **Commercial License** (single-team, enterprise, or custom agreement), contact the author directly:
+To request a **Commercial License** (or commercial source-code access to `Researcher-Framework-Dev`), contact the author directly:
 
 - **Licensor**: Dr. Nima Tashakor
 - **Email**: nima.tashakor@outlook.com
@@ -46,12 +60,12 @@ To request a separate **Commercial License** (single-team, enterprise, or custom
 
 ---
 
-## 3. Third-Party Open-Source Components
+## 5. Third-Party Open-Source Components
 
-- `research/web/vendor/cytoscape-3.34.4.min.js` (and generated build copies in `research/browser/vendor/`) is distributed under its original **MIT License**; see [`research/web/vendor/LICENSE.cytoscape`](research/web/vendor/LICENSE.cytoscape) and [`research/web/vendor/PROVENANCE.json`](research/web/vendor/PROVENANCE.json).
+- **Cytoscape.js (`cytoscape-3.34.4.min.js`)** — bundled inside `research_arch/_assets/resources.zip` in `vendor/wheels/` and materialized to `research/browser/vendor/` during offline Atlas rebuilds — is distributed under its original **MIT License**; see [`vendor/LICENSE.cytoscape`](vendor/LICENSE.cytoscape) and [`vendor/PROVENANCE.json`](vendor/PROVENANCE.json).
 
 ---
 
-## 4. Disclaimer
+## 6. Disclaimer
 
-THIS SOFTWARE AND DOCUMENTATION ARE PROVIDED "AS IS", WITHOUT WARRANTY OR REPRESENTATION OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, OR NONINFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY CLAIM, DAMAGES, FINANCIAL LOSS, OR OTHER LIABILITY ARISING FROM OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
+THIS SOFTWARE, COMPILED BINARIES, AND DOCUMENTATION ARE PROVIDED "AS IS", WITHOUT WARRANTY OR REPRESENTATION OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, OR NONINFRINGEMENT. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY CLAIM, DAMAGES, FINANCIAL LOSS, OR OTHER LIABILITY ARISING FROM OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
