@@ -1,0 +1,66 @@
+cff-version: 1.2.0
+title: "Researcher Framework: Self-Contained Multi-Agent Scientific and Engineering Research Framework"
+message: >-
+  If you use Researcher Framework (Researcher-Framework-Dist / Researcher-Framework-Dev) in academic or non-commercial research, please cite this software
+  repository and the foundational publications during which this LLM-assisted research methodology was conceived.
+type: software
+authors:
+  - family-names: Tashakor
+    given-names: Nima
+    email: nima.tashakor@outlook.com
+repository-code: "https://github.com/Nimatashakor/Researcher-Framework-Dist"
+url: "https://github.com/Nimatashakor/Researcher-Framework-Dist"
+license: PolyForm-Noncommercial-1.0.0
+license-url: "https://github.com/Nimatashakor/Researcher-Framework-Dist/blob/main/LICENSE"
+version: "2.4.0"
+date-released: "2026-11-29"
+keywords:
+  - autonomous-research
+  - llm-assisted-research
+  - multi-agent-systems
+  - scientific-discovery
+  - anti-overfitting
+  - reproducible-benchmarks
+references:
+  - type: report
+    title: "Artificial Intelligence in Power Electronics: A perspective on opportunities, challenges, and future directions"
+    authors:
+      - name: "ECPE Task Force on AI in Power Electronics"
+      - family-names: Tashakor
+        given-names: Nima
+    institution:
+      name: "European Center for Power Electronics (ECPE)"
+      city: "Nuremberg"
+      country: "DE"
+    year: 2026
+    month: 10
+    doi: "10.5281/zenodo.23081943"
+    url: "https://doi.org/10.5281/zenodo.23081943"
+  - type: article
+    title: "AI-Driven Phase-Shifted Carrier Optimization for Cascaded Bridge Converters, Modular Multilevel Converters, and Reconfigurable Batteries"
+    authors:
+      - family-names: Hashemi-Zadeh
+        given-names: Amin
+      - family-names: Tashakor
+        given-names: Nima
+      - family-names: Hettiarachchi
+        given-names: Sandun
+      - family-names: Goetz
+        given-names: Stefan M.
+    journal: "arXiv preprint arXiv:2511.04470"
+    year: 2025
+    doi: "10.48550/arXiv.2511.04470"
+    url: "https://arxiv.org/abs/2511.04470"
+  - type: book
+    title: "Novel Highly Flexible Modular Power Electronics for Energy Storage and Conversion Systems"
+    authors:
+      - family-names: Tashakor
+        given-names: Nima
+    publisher:
+      name: "Springer"
+      city: "Cham"
+    collection-title: "Green Energy and Technology"
+    year: 2023
+    isbn: "978-3-031-36842-4"
+    doi: "10.1007/978-3-031-36843-1"
+    url: "https://doi.org/10.1007/978-3-031-36843-1"

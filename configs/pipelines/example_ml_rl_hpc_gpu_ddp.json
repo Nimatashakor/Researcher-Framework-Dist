@@ -1,0 +1,10 @@
+{
+  "schema": "research-pipeline-example-v1",
+  "id": "example_ml_rl_hpc_gpu_ddp",
+  "title": "Multi-Seed Empirical / ML / RL Optimization on Slurm GPU DDP",
+  "adapter": "research_arch.adapters.custom_ml_adapter:CustomMlAdapter",
+  "team_topology": "pipeline",
+  "compute_profile": "hpc_slurm_gpu_ddp",
+  "seeds": [101, 102, 103],
+  "funnel_stages": ["preflight", "discovery_pilot", "confirmation_fresh_seeds", "sealed_holdout_gate", "independent_replay"]
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "research-pipeline-example-v1",
+  "id": "example_workstation_competing_squads",
+  "title": "Competing Parallel H/O/R Agent Squads on Local/SSH Multi-GPU Workstation",
+  "adapter": "reference_control_adapter",
+  "team_topology": "competing_squads",
+  "compute_profile": "workstation_local_or_ssh",
+  "runner": "python3 -m research_arch.scheduler.local_ws_runner --max-workers 4 --gpu-ids 0,1"
+}
+

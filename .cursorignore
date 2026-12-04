@@ -1,0 +1,10 @@
+.venv/
+venv/
+vendor/
+__pycache__/
+*.pyc
+research/browser/
+research/browser_synced/
+research/current/index.json
+outputs/
+temp/

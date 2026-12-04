@@ -1,0 +1,15 @@
+{
+    "version": 1,
+    "hooks": {
+        "PreToolUse": [
+            {
+                "type": "command",
+                "windows": "powershell -NoProfile -ExecutionPolicy Bypass -File .github/hooks/scripts/validate-tool.ps1",
+                "powershell": "powershell -NoProfile -ExecutionPolicy Bypass -File .github/hooks/scripts/validate-tool.ps1",
+                "command": "bash .github/hooks/scripts/validate-tool.sh",
+                "timeout": 10,
+                "timeoutSec": 10
+            }
+        ]
+    }
+}

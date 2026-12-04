@@ -1,0 +1,72 @@
+#requires -Version 5.1
+$ErrorActionPreference = 'Stop'
+
+$RepoRoot = $PSScriptRoot
+if ([string]::IsNullOrWhiteSpace($RepoRoot)) {
+  $RepoRoot = (Get-Location).Path
+}
+
+function Test-ReadyPython {
+  param([string]$Executable)
+  $prevEap = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  try {
+    $null = (& $Executable '-c' 'import sys, research_arch; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)' 2>$null)
+    return ($LASTEXITCODE -eq 0)
+  } catch {
+    return $false
+  } finally {
+    $ErrorActionPreference = $prevEap
+  }
+}
+
+$VenvPy = Join-Path $RepoRoot '.venv\Scripts\python.exe'
+$PosixVenvPy = Join-Path $RepoRoot '.venv/bin/python'
+$PyExec = $null
+
+if ((Test-Path -LiteralPath $VenvPy) -and (Test-ReadyPython $VenvPy)) {
+  $PyExec = $VenvPy
+} elseif ((Test-Path -LiteralPath $PosixVenvPy) -and (Test-ReadyPython $PosixVenvPy)) {
+  $PyExec = $PosixVenvPy
+} else {
+  [Console]::Error.WriteLine('[research-arch] Bootstrapping local .venv from bundled wheels...')
+  $SetupScript = Join-Path $RepoRoot 'tools\setup_venv.ps1'
+  & powershell -NoProfile -ExecutionPolicy Bypass -File $SetupScript -RepoRoot $RepoRoot *>&1 | ForEach-Object { [Console]::Error.WriteLine($_) }
+  if ($LASTEXITCODE -ne 0) {
+    exit $LASTEXITCODE
+  }
+  if (Test-Path -LiteralPath $VenvPy) {
+    $PyExec = $VenvPy
+  }
+}
+
+if (-not $PyExec -or -not (Test-ReadyPython $PyExec)) {
+  [Console]::Error.WriteLine('Failed to bootstrap .venv with research_arch. Run .\tools\setup_venv.ps1 -Verify.')
+  exit 1
+}
+
+$SrcPath = Join-Path $RepoRoot 'src'
+$OldPythonPath = $env:PYTHONPATH
+$OldPythonUtf8 = $env:PYTHONUTF8
+try {
+  $env:PYTHONUTF8 = '1'
+  if ([string]::IsNullOrWhiteSpace($OldPythonPath)) {
+    $env:PYTHONPATH = $SrcPath
+  } else {
+    $env:PYTHONPATH = "$SrcPath$([IO.Path]::PathSeparator)$OldPythonPath"
+  }
+  $CliArgs = @('-m', 'research_arch.cli', '--root', $RepoRoot) + $args
+  & $PyExec @CliArgs
+  exit $LASTEXITCODE
+} finally {
+  if ($null -eq $OldPythonPath) {
+    Remove-Item Env:\PYTHONPATH -ErrorAction SilentlyContinue
+  } else {
+    $env:PYTHONPATH = $OldPythonPath
+  }
+  if ($null -eq $OldPythonUtf8) {
+    Remove-Item Env:\PYTHONUTF8 -ErrorAction SilentlyContinue
+  } else {
+    $env:PYTHONUTF8 = $OldPythonUtf8
+  }
+}

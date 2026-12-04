@@ -1,0 +1,63 @@
+name: tests
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  acceptance-and-contracts:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        python-version: ["3.11", "3.12", "3.13"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: Initialize pure-pip .venv (Windows)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\setup_venv.ps1 -PythonVersion "${{ matrix.python-version }}" -Verify
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Initialize pure-pip .venv (Ubuntu)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          PYTHON_BIN=python bash tools/setup_venv.sh --verify
+
+      - name: Run full unittest suite & CLI gates (Windows)
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: |
+          .\.venv\Scripts\python.exe -m unittest discover -s tests -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          .\catalog.ps1 gate-check
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          .\catalog.ps1 audit
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Run full unittest suite & CLI gates (Ubuntu)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          .venv/bin/python -m unittest discover -s tests -v
+          bash catalog.sh gate-check
+          bash catalog.sh audit

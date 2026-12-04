@@ -1,0 +1,15 @@
+{
+  "schema": "research-pipeline-example-v1",
+  "id": "example_deterministic_hpc_cpu",
+  "title": "Analytical / Closed-Form Law Discovery on Sharded HPC CPU Slurm",
+  "adapter": "domain_template_adapter",
+  "team_topology": "pipeline",
+  "compute_profile": "hpc_slurm_cpu_sharded",
+  "funnel_stages": ["preflight", "discovery", "confirmation", "fixed_holdout", "external_holdout", "independent_replay"],
+  "portfolio_mix": {
+    "track_h_continuations": 3,
+    "track_o_structural": 3,
+    "track_r_literature": 4
+  }
+}
+

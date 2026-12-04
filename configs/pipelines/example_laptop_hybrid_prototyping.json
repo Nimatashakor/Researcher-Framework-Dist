@@ -1,0 +1,9 @@
+{
+  "schema": "research-pipeline-example-v1",
+  "id": "example_laptop_hybrid_prototyping",
+  "title": "Laptop Local Preflight & Dialectical Screening + Optional Cluster Offload",
+  "adapter": "domain_template_adapter",
+  "team_topology": "solo_sequential",
+  "compute_profile": "laptop_hybrid",
+  "runner": "bash catalog.sh evaluate BASELINE-1"
+}
