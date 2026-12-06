@@ -117,15 +117,10 @@ jobs:
               ws = tmp / "ws"
               vault = tmp / "vaults"
               shutil.copytree(root, ws, ignore=shutil.ignore_patterns(".git", ".venv"))
-              shutil.copytree(root / ".venv", ws / ".venv", symlinks=True)
-              site_dir = subprocess.check_output(
-                  [str(ws / ".venv" / "bin" / "python"), "-c", "import site; print(next(p for p in site.getsitepackages() if 'site-packages' in p))"],
-                  text=True,
-              ).strip()
-              (Path(site_dir) / "workspace_domain.pth").write_text(f"{ws / 'src'}\n", encoding="utf-8")
 
               env = dict(os.environ)
               env.pop("PYTHONPATH", None)
+              env.pop("PYTHON_BIN", None)
               env["RESEARCH_ARCH_VAULT_ROOT"] = str(vault)
 
               run_cat(
@@ -202,15 +197,10 @@ jobs:
               ws = tmp / "ws"
               vault = tmp / "vaults"
               shutil.copytree(root, ws, ignore=shutil.ignore_patterns(".git", ".venv"))
-              shutil.copytree(root / ".venv", ws / ".venv", symlinks=True)
-              site_dir = subprocess.check_output(
-                  [str(ws / ".venv" / "Scripts" / "python.exe"), "-c", "import site; print(next(p for p in site.getsitepackages() if 'site-packages' in p))"],
-                  text=True,
-              ).strip()
-              (Path(site_dir) / "workspace_domain.pth").write_text(f"{ws / 'src'}\n", encoding="utf-8")
 
               env = dict(os.environ)
               env.pop("PYTHONPATH", None)
+              env.pop("PYTHON_BIN", None)
               env["RESEARCH_ARCH_VAULT_ROOT"] = str(vault)
 
               run_cat(

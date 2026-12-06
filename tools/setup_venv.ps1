@@ -12,9 +12,9 @@ param(
 
 $ErrorActionPreference = "Stop"
 if ([string]::IsNullOrWhiteSpace($RepoRoot)) {
-  $RepoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
+  $RepoRoot = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot "..")).Path
 }
-Set-Location $RepoRoot
+Set-Location -LiteralPath $RepoRoot
 if ([string]::IsNullOrWhiteSpace($Wheelhouse)) {
   $Wheelhouse = Join-Path $RepoRoot "vendor\wheels"
 }
