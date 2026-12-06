@@ -43,8 +43,20 @@ if (-not (Test-Path -LiteralPath $PythonExe)) {
   $PyCmd = $null
   $PyArgPrefix = @()
   if (-not [string]::IsNullOrWhiteSpace($PythonVersion)) {
-    $p = Invoke-NativeProbe -Executable "py" -Arguments @("-$PythonVersion", "-c", "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)")
-    if ($p.Ok) { $PyCmd = "py"; $PyArgPrefix = @("-$PythonVersion") }
+    $verSnippet = "import sys; print(f'{sys.version_info.major}.{sys.version_info.minor}'); raise SystemExit(0 if sys.version_info >= (3, 11) else 1)"
+    $p = Invoke-NativeProbe -Executable "py" -Arguments @("-$PythonVersion", "-c", $verSnippet)
+    if ($p.Ok) {
+      $PyCmd = "py"
+      $PyArgPrefix = @("-$PythonVersion")
+    } else {
+      foreach ($cand in @("python", "python3")) {
+        $pPath = Invoke-NativeProbe -Executable $cand -Arguments @("-c", $verSnippet)
+        if ($pPath.Ok -and $pPath.Output -eq $PythonVersion) {
+          $PyCmd = $cand
+          break
+        }
+      }
+    }
   }
   if (-not $PyCmd) {
     foreach ($ver in @("3.12", "3.13", "3.11", "3")) {
@@ -73,10 +85,19 @@ if (Test-Path -LiteralPath $Wheelhouse) {
 }
 if ($Wheels.Count -gt 0) {
   & $PythonExe -m pip install --no-index --find-links $Wheelhouse --force-reinstall research-arch
+  if ($LASTEXITCODE -ne 0) {
+    $availNames = ($Wheels | ForEach-Object { $_.Name }) -join ", "
+    $hasWinWheel = @($Wheels | Where-Object { $_.Name -like "*win_amd64*" -or $_.Name -like "*win32*" -or $_.Name -like "*win_arm64*" }).Count -gt 0
+    Write-Host ("Offline wheel install failed on Windows ($env:PROCESSOR_ARCHITECTURE). Available wheel(s) in '{0}': {1}" -f $Wheelhouse, $availNames) -ForegroundColor Red
+    if (-not $hasWinWheel) {
+      Write-Host "No Windows wheel (win_amd64) is bundled in vendor\wheels\ yet. On Windows, run under WSL2 Ubuntu (`bash catalog.sh ...`) or add a Windows wheel built via Researcher-Framework-Dev's release_wheels workflow." -ForegroundColor Yellow
+    }
+    throw "Failed to install research-arch into .venv from $Wheelhouse."
+  }
 } else {
   & $PythonExe -m pip install research-arch
+  if ($LASTEXITCODE -ne 0) { throw "Failed to install research-arch into .venv." }
 }
-if ($LASTEXITCODE -ne 0) { throw "Failed to install research-arch into .venv." }
 
 if ($IncludeScientific) {
   & $PythonExe -m pip install "numpy>=1.26,<3" "scipy>=1.14,<2" "pandas>=2.2,<3"

@@ -51,6 +51,13 @@ resolve_python() {
   return 1
 }
 
+print_wheelhouse_hint() {
+  echo "Offline wheel install failed from '$WHEELHOUSE' on $(uname -s)/$(uname -m)." >&2
+  echo "Available wheel(s) in '$WHEELHOUSE':" >&2
+  ls -1 "$WHEELHOUSE"/*.whl 2>/dev/null || echo "  (none)" >&2
+  echo "Build or add a matching wheel for $(uname -s)/$(uname -m) in vendor/wheels/, or verify Python >= 3.11." >&2
+}
+
 VENV_DIR="$REPO_ROOT/.venv"
 if [[ "$RECREATE" == "1" && -d "$VENV_DIR" ]]; then
   rm -rf "$VENV_DIR"
@@ -66,9 +73,15 @@ fi
 VENV_PY="$VENV_DIR/bin/python"
 
 if compgen -G "$WHEELHOUSE/research_arch-*.whl" >/dev/null 2>&1; then
-  "$VENV_PY" -m pip install --no-index --find-links "$WHEELHOUSE" --force-reinstall research-arch
+  if ! "$VENV_PY" -m pip install --no-index --find-links "$WHEELHOUSE" --force-reinstall research-arch; then
+    print_wheelhouse_hint
+    exit 1
+  fi
 elif compgen -G "$WHEELHOUSE/*.whl" >/dev/null 2>&1; then
-  "$VENV_PY" -m pip install --no-index --find-links "$WHEELHOUSE" --force-reinstall research-arch
+  if ! "$VENV_PY" -m pip install --no-index --find-links "$WHEELHOUSE" --force-reinstall research-arch; then
+    print_wheelhouse_hint
+    exit 1
+  fi
 else
   echo "No local wheel found in '$WHEELHOUSE'; attempting online install of research-arch..." >&2
   "$VENV_PY" -m pip install research-arch
