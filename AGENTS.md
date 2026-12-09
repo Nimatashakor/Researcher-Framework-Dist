@@ -10,7 +10,7 @@ These instructions govern all AI coding and research agents operating in this co
    ```
    *(On Windows PowerShell use `.\catalog.ps1 intake --json`; inside `.venv` use `research-catalog intake --json`.)*
 2. **If `state == "awaiting_onboarding"`**: Do NOT run `gate-check`, `evaluate`, or `scaffold-method` yet. Activate [`init-research-project`](.agents/skills/init-research-project/SKILL.md), align with the researcher on splits, constraints, and baseline, and run `bash catalog.sh new-app ...` (presets: `timeseries_walkforward`, `empirical_cohort_cv`, `prediction_ml`, `simulation_control`).
-3. **Unattended Overnight Loop (`program.md`)**: After onboarding and `gate-check`, consult `program.md` (`bash catalog.sh charter`) and activate [`overnight-ratchet`](.agents/skills/overnight-ratchet/SKILL.md)`. Continue autonomously until `stop-check` reports `"should_stop": true`.
+3. **Unattended Overnight Loop (`program.md`)**: After onboarding and `gate-check`, consult `program.md` (`bash catalog.sh charter`) and activate [`overnight-ratchet`](.agents/skills/overnight-ratchet/SKILL.md). Continue autonomously until `stop-check` reports `"should_stop": true`.
 4. **Token Hygiene**: Never read `.venv/`, `vendor/`, `research/browser/`, `~/.research_arch/vaults/`, or raw `research/current/index.json` directly. Use `intake --json`, `status --json`, `leaderboard --json`, `show <ID>`, `search <QUERY>`, `thread <ID>`, `funnel`, `reviews`, `assumptions`, `vision-brief`, `explain-brief <ID>`, and `help` / `manual [section]`.
 
 ## 2. Three-Zone Immutability, Splits & Scientific Authority

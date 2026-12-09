@@ -63,14 +63,32 @@ if [[ "$RECREATE" == "1" && -d "$VENV_DIR" ]]; then
   rm -rf "$VENV_DIR"
 fi
 
-if [[ ! -x "$VENV_DIR/bin/python" ]]; then
+# Windows venvs (Git Bash / MSYS / Cygwin) use Scripts/python.exe; POSIX venvs use bin/python.
+venv_python() {
+  if [[ -x "$VENV_DIR/Scripts/python.exe" ]]; then
+    echo "$VENV_DIR/Scripts/python.exe"
+  else
+    echo "$VENV_DIR/bin/python"
+  fi
+}
+
+# Windows Python cannot resolve MSYS-style /c/... paths written into files; convert when cygpath exists.
+native_path() {
+  if command -v cygpath >/dev/null 2>&1; then
+    cygpath -w "$1"
+  else
+    printf '%s\n' "$1"
+  fi
+}
+
+if [[ ! -x "$(venv_python)" ]]; then
   BASE_PY="$(resolve_python)"
   VENV_ARGS=("$VENV_DIR")
   [[ "$SYSTEM_SITE" == "1" ]] && VENV_ARGS+=("--system-site-packages")
   "$BASE_PY" -m venv "${VENV_ARGS[@]}"
 fi
 
-VENV_PY="$VENV_DIR/bin/python"
+VENV_PY="$(venv_python)"
 
 if compgen -G "$WHEELHOUSE/research_arch-*.whl" >/dev/null 2>&1; then
   if ! "$VENV_PY" -m pip install --no-index --find-links "$WHEELHOUSE" --force-reinstall research-arch; then
@@ -94,12 +112,13 @@ if [[ "$INCLUDE_DEV" == "1" ]]; then
   "$VENV_PY" -m pip install "pytest>=8.0"
 fi
 
-site_dir="$("$VENV_PY" -c "import site; print(next((p for p in site.getsitepackages() if 'site-packages' in p), ''))")"
+# `tr -d '\r'`: python.exe prints CRLF, and $(...) only strips the LF.
+site_dir="$("$VENV_PY" -c "import site; print(next((p for p in site.getsitepackages() if 'site-packages' in p), ''))" | tr -d '\r')"
 if [[ -z "$site_dir" ]]; then
   echo "Could not locate site-packages inside .venv." >&2
   exit 1
 fi
-printf '%s\n' "$REPO_ROOT/src" >"$site_dir/workspace_domain.pth"
+printf '%s\n' "$(native_path "$REPO_ROOT/src")" >"$site_dir/workspace_domain.pth"
 
 if [[ "$VERIFY" == "1" ]]; then
   "$VENV_PY" -c "import research_arch; from research_arch import cli, governance_gate, metrics_ref; print('BINARY IMPORTS OK:', getattr(governance_gate, '__file__', 'native'))"

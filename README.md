@@ -59,7 +59,7 @@ bash catalog.sh audit
 - **Full Verified Funnel**: `bash catalog.sh preflight CAND-1 && bash catalog.sh evaluate CAND-1`
 - **HPC Slurm Dry-Run / Submit**: `bash tools/slurm_submit.sh --method CAND-1 --no-rebuild --dry-run`
 - **Sync Remote Slurm Atlas**: `bash catalog.sh sync pull <ssh_host> <remote_root>`
-- Inspect [`CHAMPIONS.md`](AGENTS.md) via `bash catalog.sh champions`, progress via `bash catalog.sh atlas`, or open `research/browser/index.html` offline in any browser.
+- Inspect the champions leaderboard via `bash catalog.sh champions`, progress via `bash catalog.sh atlas`, or open `research/browser/index.html` offline in any browser.
 
 ---
 
