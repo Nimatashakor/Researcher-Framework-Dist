@@ -24,6 +24,7 @@ class ResearchDomainAdapter(ABC):
     domain_id: str
     direction: str
     objective_is_baseline_ratio: bool
+    objective_unit: str
     output_dim: int | None
     has_trivial_bypass: bool
     interaction_mode: str
@@ -32,7 +33,10 @@ class ResearchDomainAdapter(ABC):
     replay_atol: float
     replay_rtol: float
     regression_tolerance: float
+    action_comparison_atol: float | None
     determinism_probe_cases: int | None
+    decision_critical_axes: tuple[str, ...]
+    intentional_extrapolation: dict[str, Any] | None
     comparison_labels: tuple[str, str]
     low_discrepancy_sequence: Callable[..., list[list[float]]]
 
@@ -52,6 +56,18 @@ class ResearchDomainAdapter(ABC):
     def evaluate_case_fast(self, case: dict[str, Any], output: list[float]) -> dict[str, Any]: ...
     @abstractmethod
     def evaluate_case_reference_replay(self, case: dict[str, Any], output: list[float]) -> dict[str, Any]: ...
+    def compare_case_actions(
+        self,
+        case: dict[str, Any],
+        candidate_output: list[float],
+        comparator_output: list[float],
+    ) -> bool | None: ...
+    def build_open_diagnostics(
+        self,
+        case: dict[str, Any],
+        output: list[float],
+        primary_metrics: dict[str, Any],
+    ) -> list[dict[str, Any]]: ...
     def load_dataset(self, split: str = "discovery") -> list[dict[str, Any]]: ...
     def evaluate_discovery(
         self,
@@ -62,6 +78,11 @@ class ResearchDomainAdapter(ABC):
         replay_atol: float | None = None,
         replay_rtol: float | None = None,
         deadline_monotonic: float | None = None,
+        profile_timing: bool = False,
+        timing_warmup: int = 1,
+        timing_repeats: int = 3,
+        clock_fn: Callable[[], float] | None = None,
+        compute_profile: str | None = None,
     ) -> dict[str, Any]: ...
     def fit_candidate_state(
         self,
@@ -78,6 +99,13 @@ class ResearchDomainAdapter(ABC):
         fitted_state: Any = None,
         has_fitted_state: bool = False,
         run_salt: str | None = None,
+        capture_open_artifacts: bool = False,
+        progress_callback: Callable[[int, int, str], None] | None = None,
+        profile_timing: bool = False,
+        timing_warmup: int = 1,
+        timing_repeats: int = 3,
+        clock_fn: Callable[[], float] | None = None,
+        compute_profile: str | None = None,
     ) -> dict[str, Any]: ...
     def evaluate_dataset_with_replay(
         self,
@@ -94,6 +122,13 @@ class ResearchDomainAdapter(ABC):
         fitted_state: Any = None,
         has_fitted_state: bool = False,
         run_salt: str | None = None,
+        capture_open_artifacts: bool = False,
+        progress_callback: Callable[[int, int, str], None] | None = None,
+        profile_timing: bool = False,
+        timing_warmup: int = 1,
+        timing_repeats: int = 3,
+        clock_fn: Callable[[], float] | None = None,
+        compute_profile: str | None = None,
     ) -> dict[str, Any]: ...
     def inspect_benchmark_health(self) -> dict[str, Any]: ...
 

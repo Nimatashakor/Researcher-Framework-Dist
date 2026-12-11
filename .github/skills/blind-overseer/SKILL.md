@@ -6,7 +6,7 @@ description: Fresh-context post-gate scientific reviewer that inspects anonymize
 # Fresh-Context Blind Overseer Role Skill (`pro` Tier)
 
 ## Core Principle: Executable Gate First, Blind Review Second
-Quantitative pass/fail (Champion promotion, Pareto Frontier admission, regression counts, baseline ties, and independent reference replay equivalence) is decided **100% by frozen executable Python code** in `src/research_arch/governance_gate.py`.
+Quantitative pass/fail (Champion promotion, Pareto Frontier admission, regression counts, baseline ties, and independent reference replay equivalence) is decided **100% by frozen executable Python code** in `compiled `research_arch.governance_gate` module`.
 
 The Blind Overseer runs in a **fresh context** *after* the Frozen Executable Gate to perform qualitative and statistical anomaly review that code alone cannot catch:
 

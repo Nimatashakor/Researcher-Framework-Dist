@@ -39,6 +39,10 @@ if ($Recreate -and (Test-Path -LiteralPath $VenvDir)) {
   Remove-Item -LiteralPath $VenvDir -Recurse -Force
 }
 
+if ((Test-Path -LiteralPath $PythonExe) -and -not (Invoke-NativeProbe -Executable $PythonExe -Arguments @("-c", "import sys; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)")).Ok) {
+  Remove-Item -LiteralPath $VenvDir -Recurse -Force
+}
+
 if (-not (Test-Path -LiteralPath $PythonExe)) {
   $PyCmd = $null
   $PyArgPrefix = @()
@@ -90,7 +94,7 @@ if ($Wheels.Count -gt 0) {
     $hasWinWheel = @($Wheels | Where-Object { $_.Name -like "*win_amd64*" -or $_.Name -like "*win32*" -or $_.Name -like "*win_arm64*" }).Count -gt 0
     Write-Host ("Offline wheel install failed on Windows ($env:PROCESSOR_ARCHITECTURE). Available wheel(s) in '{0}': {1}" -f $Wheelhouse, $availNames) -ForegroundColor Red
     if (-not $hasWinWheel) {
-      Write-Host "No Windows wheel (win_amd64) is bundled in vendor\wheels\ yet. On Windows, run under WSL2 Ubuntu (`bash catalog.sh ...`) or add a Windows wheel built via Researcher-Framework-Dev's release_wheels workflow." -ForegroundColor Yellow
+      Write-Host "No Windows wheel (win_amd64) is bundled in vendor\wheels\ yet. Build a matching win_amd64 wheel via Researcher-Framework-Dev tools\build_cython_wheels.py and place it in vendor\wheels\." -ForegroundColor Yellow
     }
     throw "Failed to install research-arch into .venv from $Wheelhouse."
   }

@@ -92,13 +92,15 @@ ENV_SETUP_LINES=()
 if [[ -n "${MODULE_LOAD:-}" ]]; then
   ENV_SETUP_LINES+=("module load ${MODULE_LOAD}")
 fi
-if [[ -n "${VENV_DIR:-}" ]]; then
+if [[ "${USE_SINGULARITY:-0}" != "1" && -n "${VENV_DIR:-}" ]]; then
   ENV_SETUP_LINES+=("if [[ -d \"${VENV_DIR}\" ]]; then source \"${VENV_DIR}/bin/activate\"; fi")
 fi
 
 EXEC_PREFIX=""
+SLURM_PY="${PYTHON_BIN}"
 if [[ "${USE_SINGULARITY:-0}" == "1" && -n "${SINGULARITY_IMAGE:-}" ]]; then
   EXEC_PREFIX="singularity exec --nv \"${SINGULARITY_IMAGE}\" "
+  SLURM_PY="${CONTAINER_PYTHON:-python3}"
 fi
 
 ENV_SETUP_BLOCK=""
@@ -117,10 +119,10 @@ export OMP_NUM_THREADS="${OMP_NUM_THREADS}"
 export PYTHONPATH="${TARGET_ROOT}/src\${PYTHONPATH:+:\$PYTHONPATH}"
 ${ENV_SETUP_BLOCK}
 echo "[Stage 1] Running pre-compute & numerical preflight for ${METHOD_ID}..."
-${EXEC_PREFIX}"${PYTHON_BIN}" -m research_arch.governance_gate preflight --root "${TARGET_ROOT}" --method "${METHOD_ID}"
+${EXEC_PREFIX}"${SLURM_PY}" -m research_arch.governance_gate preflight --root "${TARGET_ROOT}" --method "${METHOD_ID}"
 
 echo "[Stage 2/3] Running progressive funnel & independent reference replay for ${METHOD_ID}..."
-${EXEC_PREFIX}"${PYTHON_BIN}" -m research_arch.governance_gate evaluate --root "${TARGET_ROOT}" --method "${METHOD_ID}"${EVAL_EXTRA_ARGS}
+${EXEC_PREFIX}"${SLURM_PY}" -m research_arch.governance_gate evaluate --root "${TARGET_ROOT}" --method "${METHOD_ID}"${EVAL_EXTRA_ARGS}
 EOF
 
 if [[ "$DRY_RUN" == "1" ]]; then

@@ -10,7 +10,7 @@ RAW_DEST="${3:-$(pwd)/research/browser_synced}"
 DEST_DIR="${RAW_DEST%/}"
 
 if [[ -z "$SSH_HOST" || -z "$REMOTE_ROOT" || -z "$DEST_DIR" || "$DEST_DIR" == "." || "$DEST_DIR" == ".." || "$DEST_DIR" == "/" ]]; then
-  echo "Usage: bash research/sync/sync_catalog.sh <ssh_host_alias> <remote_project_root> [local_dest_dir]" >&2
+  echo "Usage: bash ${BASH_SOURCE[0]} <ssh_host_alias> <remote_project_root> [local_dest_dir]" >&2
   exit 2
 fi
 

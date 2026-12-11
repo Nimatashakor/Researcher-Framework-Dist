@@ -136,10 +136,12 @@ try:
             "src/research_arch/scheduler/compute_gate.py",
             "research/pipeline_lock.json",
             "research/dataset_manifest.json",
+            "research/project.json",
+            "research/evaluation_budget_ledger.json",
             "docs/scientific_contract.md",
         }:
             return True
-        return bool(re.match(r"^src/[^/]+/adapters/", r))
+        return bool(re.match(r"^src/[^/]+/adapters/", r) or re.match(r"^src/[^/]+/methods/baseline_[^/]+/", r))
 
     read_only = {
         "read_file", "grep_search", "file_search", "list_dir", "semantic_search", "get_errors",
@@ -153,8 +155,15 @@ try:
         rp = get_path(tool_input)
         if rp:
             ru = rel_unix(rp)
-            resolved_low = Path(os.path.expandvars(rp)).expanduser().as_posix().lower()
-            if ".research_arch/vaults" in resolved_low or re.match(
+            rp_exp = Path(os.path.expandvars(rp)).expanduser()
+            rp_abs = (rp_exp if rp_exp.is_absolute() else (cwd / rp_exp)).resolve()
+            resolved_low = rp_abs.as_posix().lower()
+            vault_env = str(os.environ.get("RESEARCH_ARCH_VAULT_ROOT") or "").strip()
+            in_env_vault = False
+            if vault_env:
+                vp = Path(os.path.expandvars(vault_env)).expanduser().resolve()
+                in_env_vault = rp_abs == vp or rp_abs.is_relative_to(vp)
+            if in_env_vault or ".research_arch/vaults" in resolved_low or re.match(
                 r"^(\.venv/|vendor/|research/current/index\.json$|research/browser/)",
                 ru,
                 re.I,
@@ -191,7 +200,8 @@ try:
     if norm in edit_tools:
         batch = []
         if isinstance(tool_input.get("files"), list):
-            batch.extend(tool_input["files"])
+            for item in tool_input["files"]:
+                batch.append(get_path(item) if isinstance(item, dict) else item)
         if isinstance(tool_input.get("replacements"), list):
             for item in tool_input["replacements"]:
                 if isinstance(item, dict):

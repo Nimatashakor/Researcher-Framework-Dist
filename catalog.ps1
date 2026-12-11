@@ -31,9 +31,16 @@ if ((Test-Path -LiteralPath $VenvPy) -and (Test-ReadyPython $VenvPy)) {
 } else {
   [Console]::Error.WriteLine('[research-arch] Bootstrapping local .venv from bundled wheels...')
   $SetupScript = Join-Path $RepoRoot 'tools\setup_venv.ps1'
-  & powershell -NoProfile -ExecutionPolicy Bypass -File $SetupScript -RepoRoot $RepoRoot *>&1 | ForEach-Object { [Console]::Error.WriteLine($_) }
-  if ($LASTEXITCODE -ne 0) {
-    exit $LASTEXITCODE
+  $prevEap = $ErrorActionPreference
+  $ErrorActionPreference = 'Continue'
+  try {
+    & powershell -NoProfile -ExecutionPolicy Bypass -File $SetupScript -RepoRoot $RepoRoot *>&1 | ForEach-Object { [Console]::Error.WriteLine($_) }
+    $setupRc = $LASTEXITCODE
+  } finally {
+    $ErrorActionPreference = $prevEap
+  }
+  if ($setupRc -ne 0) {
+    exit $setupRc
   }
   if (Test-Path -LiteralPath $VenvPy) {
     $PyExec = $VenvPy
@@ -48,6 +55,7 @@ if (-not $PyExec -or -not (Test-ReadyPython $PyExec)) {
 $SrcPath = Join-Path $RepoRoot 'src'
 $OldPythonPath = $env:PYTHONPATH
 $OldPythonUtf8 = $env:PYTHONUTF8
+$prevCliEap = $ErrorActionPreference
 try {
   $env:PYTHONUTF8 = '1'
   if ([string]::IsNullOrWhiteSpace($OldPythonPath)) {
@@ -56,9 +64,11 @@ try {
     $env:PYTHONPATH = "$SrcPath$([IO.Path]::PathSeparator)$OldPythonPath"
   }
   $CliArgs = @('-m', 'research_arch.cli', '--root', $RepoRoot) + $args
+  $ErrorActionPreference = 'Continue'
   & $PyExec @CliArgs
   exit $LASTEXITCODE
 } finally {
+  $ErrorActionPreference = $prevCliEap
   if ($null -eq $OldPythonPath) {
     Remove-Item Env:\PYTHONPATH -ErrorAction SilentlyContinue
   } else {

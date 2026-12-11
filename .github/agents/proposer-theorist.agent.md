@@ -51,7 +51,7 @@ To prototype bold Track O/R mechanisms at zero Confirmation/Holdout budget cost,
 
 Before handing off to [`validity-challenger`](validity-challenger.agent.md):
 1. Scaffold via `scaffold-method --id <CAND_ID> --lineage THREAD-<NAME> --parent <PARENT_ID> --title "..." --hypothesis "..." --mechanism "..."` and implement clean, concise, deterministic `src/<project_pkg>/methods/<slug>/v1.py` (never mutate input `case` dicts; convert NumPy outputs with `.tolist()`).
-2. Populate plain-language explanation fields following `research/templates/method_explanation.json` (`name`, `idea`, `analogy`, `why_it_won`, `inputs`, `output`, `steps`, `concept_diagram_mermaid`, `mathematical_formulation`, `equations`, `caution`)—zero raw variable soup or AST code-golf telemetry in plain-language fields; put LaTeX derivations in `mathematical_formulation` and `equations`.
+2. Populate plain-language explanation fields matching `curated.explanation` (`name`, `idea`, `analogy`, `why_it_won`, `inputs`, `output`, `steps`, `concept_diagram_mermaid`, `mathematical_formulation`, `equations`, `caution`)—zero raw variable soup or AST code-golf telemetry in plain-language fields; put LaTeX derivations in `mathematical_formulation` and `equations`.
 3. Keep Zone 1 untouched and never overwrite an already-evaluated `v1.py` in place (use `v2.py` + `recovery_of` for same-formula bug repairs; use a new method ID for formula changes).
 
 ## 4. Responding to Peer-Review Critiques

@@ -44,5 +44,5 @@ Whenever you find a flaw, unproved boundary assumption, or admissibility risk, r
   --rationale "Exact line/formula analysis and counterexample..."
 ```
 
-- `src/research_arch/governance_gate.py` (`../../src/research_arch/governance_gate.py`) deterministically blocks Stage 1 `preflight` and Stage 2/3 `evaluate` while any `critical` critique lacks an explicit author response (`record-response --critique <CHAL_ID> --method <CAND_ID> --resolution defended_with_proof|formula_revised|scope_narrowed|withdrawn_pre_compute --summary "..."`).
+- `compiled `research_arch.governance_gate` module` (`../../compiled `research_arch.governance_gate` module`) deterministically blocks Stage 1 `preflight` and Stage 2/3 `evaluate` while any `critical` critique lacks an explicit author response (`record-response --critique <CHAL_ID> --method <CAND_ID> --resolution defended_with_proof|formula_revised|scope_narrowed|withdrawn_pre_compute --summary "..."`).
 - Never mark a critical critique resolved without verifying the author's proof, revised formula, or scope guard.

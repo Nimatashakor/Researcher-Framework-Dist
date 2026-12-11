@@ -55,7 +55,7 @@ print_wheelhouse_hint() {
   echo "Offline wheel install failed from '$WHEELHOUSE' on $(uname -s)/$(uname -m)." >&2
   echo "Available wheel(s) in '$WHEELHOUSE':" >&2
   ls -1 "$WHEELHOUSE"/*.whl 2>/dev/null || echo "  (none)" >&2
-  echo "Build or add a matching wheel for $(uname -s)/$(uname -m) in vendor/wheels/, or verify Python >= 3.11." >&2
+  echo "Build a matching POSIX wheel from Researcher-Framework-Dev via 'python3 tools/build_cython_wheels.py --out-dir dist/wheels' and copy it into '$WHEELHOUSE'." >&2
 }
 
 VENV_DIR="$REPO_ROOT/.venv"

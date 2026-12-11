@@ -22,7 +22,7 @@ To guarantee that every champion's explanation is **100% self-contained** and co
   4. Sanitized Clarifications & Issue-Detection Q&A for `<METHOD_ID>`.
 - **STRICTLY FORBIDDEN (DO NOT READ OR MENTION)**:
   - Do **NOT** read `research/evaluation_budget_ledger.json`, `research/current/index.json`, `research/current/brief.md`, `Ideas.md`, or any other candidate's `method.json` or code (`CAND-*` != `<METHOD_ID>`).
-  - Never mention any other candidate method ID (`CAND-*` != `<METHOD_ID>`), lineage ID (`THREAD-*`), round number (`Round N`), or code-golf telemetry (`AST code_lines`, `AST nodes`, `holdout_exposures`). `src/research_arch/governance_gate.py` (`../../src/research_arch/governance_gate.py`) deterministically rejects leakage (`explanation_leakage_violation`) and code-golf prose (`explanation_quality_violation`).
+  - Never mention any other candidate method ID (`CAND-*` != `<METHOD_ID>`), lineage ID (`THREAD-*`), round number (`Round N`), or code-golf telemetry (`AST code_lines`, `AST nodes`, `holdout_exposures`). `compiled `research_arch.governance_gate` module` (`../../compiled `research_arch.governance_gate` module`) deterministically rejects leakage (`explanation_leakage_violation`) and code-golf prose (`explanation_quality_violation`).
 
 ## 2. Clarifying Q&A & Issue Detection (`ask-clarification` / `answer-clarification`)
 

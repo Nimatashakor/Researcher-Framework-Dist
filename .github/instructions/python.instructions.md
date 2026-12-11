@@ -24,6 +24,6 @@ A single virtual environment lives at the repository root (`.venv`), created str
 
 ## Three-Zone Immutability
 
-- **Zone 1** (`src/research_arch/governance_gate.py`, `src/research_arch/_eval_worker.py`, `src/<project_pkg>/adapters/`, `src/research_arch/scheduler/compute_gate.py`, `docs/scientific_contract.md`): frozen during research cycles.
+- **Zone 1** (`compiled `research_arch.governance_gate` module`, `compiled `research_arch._eval_worker` module`, `src/<project_pkg>/adapters/`, `compiled `research_arch.scheduler.compute_gate` module`, `docs/scientific_contract.md`): frozen during research cycles.
 - **Zone 2** (`src/<project_pkg>/methods/<slug>/vN.py`): immutable once Stage 2/3 evaluation runs.
 - **Zone 3** (`src/<project_pkg>/methods/<slug>/` drafts): mutable sandbox; always return plain Python primitives (`list[float]` via `.tolist()` when using NumPy) and never mutate input `case` dictionaries.

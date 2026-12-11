@@ -7,7 +7,7 @@
 `Researcher Framework Dist` (`Researcher-Framework-Dist`) is a self-contained, domain-agnostic framework for human researchers and AI coding agents to **hypothesize, critique theoretical & boundary validity before spending compute ("think it through"), implement versioned methods, evaluate across 3-tier capability-sealed splits, verify every row via independent reference replay, escape local optima via a Blind Outside-the-Box Thinker, document every running champion in plain language + LaTeX, and advance the scientific frontier without adaptive overfitting**.
 
 - **Pre-Compiled Native Engine & Zero Clutter**: Core gates, ledger, replay worker, CLI, web assets, and reference manuals are compiled into native Cython `.so`/`.pyd` wheels under [`vendor/wheels/`](vendor/wheels/) with full IDE `.pyi` stubs under [`typings/`](typings/). Your workspace starts clean (`awaiting_onboarding`) containing only your domain code (`src/<your_pkg>/`).
-- **Offline & Air-Gapped Ready**: `catalog.sh` / `catalog.ps1` / `catalog.cmd` automatically bootstrap `.venv` offline directly from `vendor/wheels/` with zero external PyPI calls or API keys required.
+- **Offline & Air-Gapped Ready**: `catalog.sh` / `catalog.ps1` / `catalog.cmd` automatically bootstrap `.venv` offline directly from `vendor/wheels/` with zero external PyPI calls or API keys required. *(This release bundles the Windows `win_amd64` `cp311-abi3` compiled wheel; on Linux or macOS, build a matching wheel from `Researcher-Framework-Dev` via `python3 tools/build_cython_wheels.py --out-dir dist/wheels` and drop it into `vendor/wheels/`.)*
 - **Multi-Harness Agent Native**: Ready for **Google Antigravity** ([`.agents/skills/`](.agents/skills/)), **GitHub Copilot & Copilot CLI** ([`.github/copilot-instructions.md`](.github/copilot-instructions.md), [`.github/agents/`](.github/agents/), [`.github/hooks/safety.json`](.github/hooks/safety.json)), **Claude Code / Cursor / Codex / Windsurf** ([`AGENTS.md`](AGENTS.md), [`skills/`](skills/)), and standalone terminal CLI.
 
 ---
@@ -18,9 +18,9 @@
 ```bash
 git clone https://github.com/Nimatashakor/Researcher-Framework-Dist.git my-research-project
 cd my-research-project
-bash catalog.sh intake --json
+bash catalog.sh intake --compact --json
 ```
-- **Windows PowerShell**: `.\catalog.ps1 intake --json`
+- **Windows PowerShell**: `.\catalog.ps1 intake --compact --json`
 - **HPC / Existing Conda GPU Environment** (inherits PyTorch/CUDA without reinstalling):
   ```bash
   bash tools/setup_venv.sh --system-site-packages --verify
@@ -53,13 +53,14 @@ bash catalog.sh rebuild
 bash catalog.sh audit
 ```
 
-### 4. Run Discovery, Peer Review & Offline Atlas
-- **Exploratory Sandbox (0 Tier-2/3 cost)**: `bash catalog.sh scaffold-method --id CAND-1 ... --incubate && bash catalog.sh incubate CAND-1`
-- **Pre-Compute Peer Review**: `bash catalog.sh record-critique ...` + `bash catalog.sh record-response ...`
+### 4. Run Discovery, Peer Review & Live Research Atlas
+- **Token-Efficient Intake & Comparison**: Use `bash catalog.sh intake --compact [--since CURSOR] --json`, `bash catalog.sh compare <ID> [--json]`, and `bash catalog.sh show <ID> [--json]` on iterative rounds.
+- **Exploratory Sandbox & Adaptive Discovery (0 Tier-2/3 cost)**: `bash catalog.sh scaffold-method --id CAND-1 ... --incubate && bash catalog.sh incubate CAND-1 [--profile-timing]`, or run concurrent open-split batches via `bash catalog.sh plan-batch` and `bash catalog.sh run-discovery-batch`.
+- **Pre-Compute Peer Review**: `bash catalog.sh record-critique ...` + `bash catalog.sh record-response ...` (implementation critiques bind to code/kwargs SHA-256 digests).
 - **Full Verified Funnel**: `bash catalog.sh preflight CAND-1 && bash catalog.sh evaluate CAND-1`
 - **HPC Slurm Dry-Run / Submit**: `bash tools/slurm_submit.sh --method CAND-1 --no-rebuild --dry-run`
 - **Sync Remote Slurm Atlas**: `bash catalog.sh sync pull <ssh_host> <remote_root>`
-- Inspect the champions leaderboard via `bash catalog.sh champions`, progress via `bash catalog.sh atlas`, or open `research/browser/index.html` offline in any browser.
+- **Live Split-Cockpit Atlas**: Launch `bash catalog.sh monitor` (Carbon Light & Dark themes, 2D Epoch-Spiral, Temporal Lineage, live worker heartbeats), or inspect `bash catalog.sh champions`, `bash catalog.sh atlas`, and offline `research/browser/index.html`.
 
 ---
 
@@ -73,7 +74,7 @@ If you use `Researcher Framework` in academic or non-commercial research, please
   title        = {{Researcher Framework}: Self-Contained Multi-Agent Scientific and Engineering Research Framework},
   year         = {2026},
   month        = dec,
-  version      = {2.4.0},
+  version      = {2.5.0},
   license      = {PolyForm-Noncommercial-1.0.0},
   url          = {https://github.com/Nimatashakor/Researcher-Framework-Dist}
 }

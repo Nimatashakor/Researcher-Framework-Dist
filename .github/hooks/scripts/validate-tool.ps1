@@ -134,11 +134,13 @@ function Test-IsZone1Path {
         $rel -ieq 'src/research_arch/scheduler/compute_gate.py' -or
         $rel -ieq 'research/pipeline_lock.json' -or
         $rel -ieq 'research/dataset_manifest.json' -or
+        $rel -ieq 'research/project.json' -or
+        $rel -ieq 'research/evaluation_budget_ledger.json' -or
         $rel -ieq 'docs/scientific_contract.md'
     ) {
         return $true
     }
-    return ($rel -match '^(?i)src/[^/]+/adapters/')
+    return (($rel -match '^(?i)src/[^/]+/adapters/') -or ($rel -match '^(?i)src/[^/]+/methods/baseline_[^/]+/'))
 }
 
 function Get-InputFilePath {
@@ -163,8 +165,15 @@ if ($toolInput -is [string]) {
     try { $toolInput = $toolInput | ConvertFrom-Json } catch { $toolInput = $null }
 }
 
-if ($hookInput.cwd) { $candidateRoot = $hookInput.cwd } else { $candidateRoot = $workspaceRoot }
-$workspaceRoot = [System.IO.Path]::GetFullPath((Resolve-Path $candidateRoot).Path).TrimEnd('\', '/')
+if ($hookInput.cwd) {
+    if (Test-Path -LiteralPath $hookInput.cwd) {
+        $workspaceRoot = [System.IO.Path]::GetFullPath((Resolve-Path -LiteralPath $hookInput.cwd).Path).TrimEnd('\', '/')
+    } else {
+        $workspaceRoot = [System.IO.Path]::GetFullPath($hookInput.cwd).TrimEnd('\', '/')
+    }
+} else {
+    $workspaceRoot = [System.IO.Path]::GetFullPath($workspaceRoot).TrimEnd('\', '/')
+}
 
 $callerAgent = ""
 foreach ($ak in @('agent', 'agentName', 'agent_name', 'subagent_type', 'subagentType')) {
@@ -195,7 +204,15 @@ if ($readOnlyTools -contains $toolNameNormalized) {
     if ($rawReadPath) {
         $relRead = Get-RepoRelativeUnixPath $rawReadPath
         $normFull = (Resolve-NormalizedPath $rawReadPath)
-        if ($normFull -and ($normFull.Replace('\', '/').ToLowerInvariant() -match '\.research_arch/vaults')) {
+        $vaultEnvRoot = if ($env:RESEARCH_ARCH_VAULT_ROOT) { Resolve-NormalizedPath $env:RESEARCH_ARCH_VAULT_ROOT } else { $null }
+        $isVaultRead = ($normFull -and ($normFull.Replace('\', '/').ToLowerInvariant() -match '\.research_arch/vaults')) -or (
+            $vaultEnvRoot -and $normFull -and (
+                $normFull.Equals($vaultEnvRoot, [System.StringComparison]::OrdinalIgnoreCase) -or
+                $normFull.StartsWith($vaultEnvRoot + '\', [System.StringComparison]::OrdinalIgnoreCase) -or
+                $normFull.StartsWith($vaultEnvRoot + '/', [System.StringComparison]::OrdinalIgnoreCase)
+            )
+        )
+        if ($isVaultRead) {
             Write-Decision -Decision "deny" -Reason "Vault guard: sealed Tier 2/3 vaults cannot be read directly."
             exit 0
         }

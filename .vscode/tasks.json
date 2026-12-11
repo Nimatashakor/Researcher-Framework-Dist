@@ -37,7 +37,7 @@
       "problemMatcher": []
     },
     {
-      "label": "Researcher: Cold-Start Intake (intake --json)",
+      "label": "Researcher: Cold-Start Intake (intake --compact --json)",
       "type": "shell",
       "windows": {
         "command": "powershell",
@@ -48,6 +48,7 @@
           "-File",
           "${workspaceFolder}\\catalog.ps1",
           "intake",
+          "--compact",
           "--json"
         ]
       },
@@ -56,6 +57,7 @@
         "args": [
           "${workspaceFolder}/catalog.sh",
           "intake",
+          "--compact",
           "--json"
         ]
       },
@@ -64,6 +66,7 @@
         "args": [
           "${workspaceFolder}/catalog.sh",
           "intake",
+          "--compact",
           "--json"
         ]
       },
