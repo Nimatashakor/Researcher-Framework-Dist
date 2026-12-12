@@ -54,13 +54,12 @@ bash catalog.sh audit
 ```
 
 ### 4. Run Discovery, Peer Review & Live Research Atlas
-- **Token-Efficient Intake & Comparison**: Use `bash catalog.sh intake --compact [--since CURSOR] --json`, `bash catalog.sh compare <ID> [--json]`, and `bash catalog.sh show <ID> [--json]` on iterative rounds.
-- **Exploratory Sandbox & Adaptive Discovery (0 Tier-2/3 cost)**: `bash catalog.sh scaffold-method --id CAND-1 ... --incubate && bash catalog.sh incubate CAND-1 [--profile-timing]`, or run concurrent open-split batches via `bash catalog.sh plan-batch` and `bash catalog.sh run-discovery-batch`.
-- **Pre-Compute Peer Review**: `bash catalog.sh record-critique ...` + `bash catalog.sh record-response ...` (implementation critiques bind to code/kwargs SHA-256 digests).
-- **Full Verified Funnel**: `bash catalog.sh preflight CAND-1 && bash catalog.sh evaluate CAND-1`
-- **HPC Slurm Dry-Run / Submit**: `bash tools/slurm_submit.sh --method CAND-1 --no-rebuild --dry-run`
-- **Sync Remote Slurm Atlas**: `bash catalog.sh sync pull <ssh_host> <remote_root>`
-- **Live Split-Cockpit Atlas**: Launch `bash catalog.sh monitor` (Carbon Light & Dark themes, 2D Epoch-Spiral, Temporal Lineage, live worker heartbeats), or inspect `bash catalog.sh champions`, `bash catalog.sh atlas`, and offline `research/browser/index.html`.
+- **Deterministic Router & Insights**: Start rounds with `bash catalog.sh next --json` (or `intake --compact --since <CURSOR> --json`), `bash catalog.sh insights [--add-note "..."]`, and `bash catalog.sh compare <ID> [--json]`.
+- **Exploratory Sandbox & Adaptive Discovery (0 Tier-2/3 cost)**: `bash catalog.sh scaffold-method --id CAND-1 --track H|O|R ... --incubate && bash catalog.sh incubate CAND-1 [--profile-timing]`, or batch open screening via `plan-batch` + `run-discovery-batch`.
+- **Pre-Compute Peer Review & Challenger Clearance**: `bash catalog.sh record-critique ...` / `record-response ...`, and SHA-bound `record-challenger-clearance --method CAND-1 --verdict approved`.
+- **Single-Rebuild Step & Final Audit**: `bash catalog.sh step CAND-1` (preflight, progressive funnel, replay, single rebuild, `research/results.tsv`, optional isolated `--git-commit`), plus `bash catalog.sh audit --final` at loop completion.
+- **Human Steering & Live Split-Cockpit Atlas**: `bash catalog.sh steer <add|list|ack|pause|resume>` or launch `bash catalog.sh monitor` (authenticated Pause/Resume & Steer controls, Carbon Light & Dark themes, 2D Epoch-Spiral, Temporal Lineage).
+- **HPC Slurm Dry-Run / Sync**: `bash tools/slurm_submit.sh --method CAND-1 --no-rebuild --dry-run` and `bash catalog.sh sync pull <ssh_host> <remote_root>`.
 
 ---
 
@@ -74,7 +73,7 @@ If you use `Researcher Framework` in academic or non-commercial research, please
   title        = {{Researcher Framework}: Self-Contained Multi-Agent Scientific and Engineering Research Framework},
   year         = {2026},
   month        = dec,
-  version      = {2.5.0},
+  version      = {2.6.0},
   license      = {PolyForm-Noncommercial-1.0.0},
   url          = {https://github.com/Nimatashakor/Researcher-Framework-Dist}
 }

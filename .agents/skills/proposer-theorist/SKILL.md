@@ -9,11 +9,12 @@ description: Formulates scientifically grounded hypotheses across Horizontal (Ch
 Activate this role during the **Review & Hypothesize** and **Concession / Revision** stages of a research cycle.
 
 ## Pre-Hypothesis Checklist
-1. Run `bash catalog.sh status` (`brief`), `bash catalog.sh leaderboard` (`list`), `bash catalog.sh funnel`, `bash catalog.sh assumptions`, and `bash catalog.sh reviews` (`dialectics`).
+1. Read `research/current/insights.md` (`bash catalog.sh insights` / `.\catalog.ps1 insights`), tail `research/results.tsv`, and inspect `bash catalog.sh compare <LEADER_ID> --json` (`worst_discovery_residuals` on open Tier 1).
 2. Search `bash catalog.sh search QUERY` and read `Ideas.md` (Section 4: Retired Directions) to ensure the proposed mechanism has not already been refuted or stopped.
-3. Check `research/evaluation_budget_ledger.json`, `research/assumptions.json`, and active Mentor interventions (`intervention:*`) to verify whether the Idea Thread (`lineage_id`) is open or frozen and which constraints are `user_locked` vs `agent_assumed`.
+3. Check `research/assumptions.json`, active Mentor interventions (`intervention:*`), and pending `research/steering.md` items (`catalog steer list`) to verify open Idea Threads (`lineage_id`) vs `user_locked` invariants.
    - Whenever you introduce a new structural restriction or working heuristic (e.g., parametric class, smoothness prior), log it via `bash catalog.sh record-assumption --origin agent_assumed --scope zone3_guideline --statement "..."` so it stays falsifiable later.
-   - To prototype radical Track O/R ideas without spending Confirmation or Holdout budget, scaffold into the 3-round **Exploratory Sandbox** via `bash catalog.sh scaffold-method --id <ID> --lineage THREAD-<NAME> --parent BASELINE-1 --incubate ...` and test with `bash catalog.sh incubate <ID>` (Tier 1 discovery + replay only) before graduating to `evaluate`.
+   - To prototype radical Track O/R ideas without spending Confirmation or Holdout budget, scaffold into the 3-round **Exploratory Sandbox** via `bash catalog.sh scaffold-method --id <ID> --lineage THREAD-<NAME> --parent BASELINE-1 --incubate ...` and test with `bash catalog.sh incubate <ID>` (Tier 1 discovery + micro-cascade + replay only) before graduating to `step` / `evaluate`.
+   - For **New Concept (`Track R`)** candidates, pass `--track R` plus structured literature provenance (`--source-citation "..." --source-claim "..." --source-url "https://..."`).
 
 ## Portfolio Formulation Rules
 Classify every proposed candidate into one of three tracks:

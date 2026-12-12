@@ -11,7 +11,7 @@ function Test-ReadyPython {
   $prevEap = $ErrorActionPreference
   $ErrorActionPreference = 'Continue'
   try {
-    $null = (& $Executable '-c' 'import sys, research_arch; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)' 2>$null)
+    $null = (& $Executable '-c' 'import sys, research_arch; raise SystemExit(0 if (sys.version_info >= (3, 11) and [int(x) for x in research_arch.__version__.split(chr(46))[:3]] >= [2, 6, 0]) else 1)' 2>$null)
     return ($LASTEXITCODE -eq 0)
   } catch {
     return $false

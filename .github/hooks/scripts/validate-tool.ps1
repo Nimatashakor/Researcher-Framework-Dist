@@ -130,6 +130,7 @@ function Test-IsZone1Path {
     if (
         $rel -ieq 'src/research_arch/governance_gate.py' -or
         $rel -ieq 'src/research_arch/_eval_worker.py' -or
+        $rel -ieq 'src/research_arch/_eval_worker_core.py' -or
         $rel -ieq 'src/research_arch/adapters/adapter_base.py' -or
         $rel -ieq 'src/research_arch/scheduler/compute_gate.py' -or
         $rel -ieq 'research/pipeline_lock.json' -or

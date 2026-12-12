@@ -17,6 +17,7 @@ PROJECT_ROOT="${PROJECT_ROOT:-$DEFAULT_PROJECT_ROOT}"
 CONFIG_FILE="${CONFIG_FILE:-$PROJECT_ROOT/configs/compute_profiles/hpc_slurm_cpu_sharded.env}"
 DRY_RUN=0
 NO_REBUILD=0
+STRICT_SEALED_GATE=${STRICT_SEALED_GATE:-0}
 METHOD_ID="BASELINE-1"
 CLI_METHOD_SET=0
 
@@ -29,6 +30,7 @@ while (($#)); do
       if (($# < 2)); then echo "Missing value for --method" >&2; exit 2; fi
       METHOD_ID="$2"; CLI_METHOD_SET=1; shift 2 ;;
     --no-rebuild) NO_REBUILD=1; shift ;;
+    --strict-sealed-gate) STRICT_SEALED_GATE=1; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
     *) echo "Unknown arg: $1" >&2; exit 2 ;;
   esac
@@ -78,7 +80,10 @@ fi
 OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}"
 EVAL_EXTRA_ARGS=""
 if [[ "$NO_REBUILD" == "1" ]]; then
-  EVAL_EXTRA_ARGS=" --no-rebuild"
+  EVAL_EXTRA_ARGS="${EVAL_EXTRA_ARGS} --no-rebuild"
+fi
+if [[ "$STRICT_SEALED_GATE" == "1" ]]; then
+  EVAL_EXTRA_ARGS="${EVAL_EXTRA_ARGS} --strict-sealed-gate"
 fi
 
 SBATCH_LINES=("#SBATCH -J ${JOB_NAME}" "#SBATCH --cpus-per-task=${CPUS}" "#SBATCH --mem=${MEM}" "#SBATCH --time=${TIME}")

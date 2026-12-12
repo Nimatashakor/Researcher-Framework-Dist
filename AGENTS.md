@@ -4,12 +4,12 @@ These instructions govern all AI coding and research agents operating in this co
 
 ## 1. Cold-Start Intake, Onboarding & Overnight Loops
 
-1. **Always begin every session with**:
+1. **Always begin every round with**:
    ```bash
-   bash catalog.sh intake --compact --json
+   bash catalog.sh next --json
    ```
-   *(On Windows PowerShell use `.\catalog.ps1 intake --compact --json`; inside `.venv` use `research-catalog intake --compact --json`.)*
-2. **If `state == "awaiting_onboarding"`**: Do NOT run `gate-check`, `evaluate`, or `scaffold-method` yet. Activate [`init-research-project`](.agents/skills/init-research-project/SKILL.md), align with the researcher on splits, constraints, and baseline, and run `bash catalog.sh new-app ...` (presets: `timeseries_walkforward`, `empirical_cohort_cv`, `prediction_ml`, `simulation_control`).
+   *(Or `bash catalog.sh intake --compact --json`; on Windows PowerShell use `.\catalog.ps1 next --json`; inspect `bash catalog.sh insights` for persistent cross-round memory.)*
+2. **If `state == "awaiting_onboarding"`**: Do NOT run `gate-check`, `evaluate`, or `scaffold-method` yet. Activate [`init-research-project`](.agents/skills/init-research-project/SKILL.md), align with the researcher on splits, constraints, and baseline, and run `bash catalog.sh new-app ... --preset <auto|simulation_control|timeseries_walkforward|ml_empirical|empirical_cohort_cv>`.
 3. **Unattended Overnight Loop (`program.md`)**: After onboarding and `gate-check`, consult `program.md` (`bash catalog.sh charter`) and activate [`overnight-ratchet`](.agents/skills/overnight-ratchet/SKILL.md). Continue autonomously until `stop-check` reports `"should_stop": true`.
 4. **Token Hygiene**: Never read `.venv/`, `vendor/`, `research/browser/`, `~/.research_arch/vaults/`, or raw `research/current/index.json` directly. Prefer `intake --compact --json` (and `intake --compact --since <CURSOR> --json` on subsequent rounds) with on-demand `compare <ID> --json` and `show <ID> --json` over repeated full snapshots; keep `vision-brief` and `explain-brief <ID>` strictly isolated from general intake.
 

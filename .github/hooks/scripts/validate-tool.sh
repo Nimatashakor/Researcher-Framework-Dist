@@ -132,6 +132,7 @@ try:
         if r in {
             "src/research_arch/governance_gate.py",
             "src/research_arch/_eval_worker.py",
+            "src/research_arch/_eval_worker_core.py",
             "src/research_arch/adapters/adapter_base.py",
             "src/research_arch/scheduler/compute_gate.py",
             "research/pipeline_lock.json",

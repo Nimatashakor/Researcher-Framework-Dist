@@ -26,7 +26,7 @@ export PYTHONPATH="${py_src}${PYTHONPATH:+${path_sep}${PYTHONPATH}}"
 
 is_ready_python() {
   local candidate="$1"
-  "$candidate" -c "import sys, research_arch; raise SystemExit(0 if sys.version_info >= (3, 11) else 1)" >/dev/null 2>&1
+  "$candidate" -c "import sys, research_arch; raise SystemExit(0 if (sys.version_info >= (3, 11) and [int(x) for x in research_arch.__version__.split(chr(46))[:3]] >= [2, 6, 0]) else 1)" >/dev/null 2>&1
 }
 
 python_bin=""
