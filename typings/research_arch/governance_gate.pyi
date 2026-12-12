@@ -31,4 +31,31 @@ def run_catalog_step(
     strict_sealed_gate: bool = False,
     git_commit: bool = False,
     prune: bool = True,
+    open_only: bool = False,
+) -> dict[str, Any]: ...
+
+def scaffold_method(
+    root: str | Path,
+    method_id: str,
+    folder: str | None = None,
+    title: str | None = None,
+    hypothesis: str = "",
+    mechanism: str = "Candidate hypothesis",
+    lineage_id: str | None = None,
+    parent_id: str | None = None,
+    incubate: bool = False,
+    track: str | None = None,
+    literature_sources: list[dict[str, Any]] | None = None,
+    execution_kind: str = "python_callable",
+) -> dict[str, Any]: ...
+
+def seal_external_dataset(
+    root: str | Path,
+    source_path: str | Path,
+    *,
+    tier: str = "holdout",
+    name: str | None = None,
+    group_column: str | None = None,
+    description: str = "",
+    fresh_holdout_cutoff: str | None = None,
 ) -> dict[str, Any]: ...

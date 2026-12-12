@@ -1,186 +1,50 @@
-# Compute-Conscious Tiered Model Routing Configuration
-# Provider-neutral 3-tier routing across GitHub Copilot / Copilot CLI, Antigravity (pro / flash / flash_lite),
-# Claude Code (opus / sonnet / haiku), and OpenAI/Cursor/Codex (high_reasoning / standard_coding / lightweight).
-#
-# Customization note for researchers:
-#   You can change the prioritized `model` lists or `reasoning_effort` below (and in `.github/agents/*.agent.md`)
-#   to match the models enabled in your organization or personal Copilot / IDE subscription.
-
-schema: "research-model-routing-v2"
-default_tier: "flash"
+schema: research-model-routing-v2
+default_tier: pro
 
 tiers:
   pro:
-    provider_equivalents:
-      copilot:
-        - "Copilot Fusion (copilot)"
-        - "copilot-fusion"
-        - "Gemini 4 Neon (copilot)"
-        - "gemini-4-neon"
-        - "Claude Sonnet 5.5 (copilot)"
-        - "claude-sonnet-5.5"
-        - "GPT-6.2 Sol (copilot)"
-        - "gpt-6.2-sol"
-        - "Auto (copilot)"
-        - "auto"
-      antigravity: "pro"
-      claude_code: "opus"
-      codex_cursor: "high_reasoning"
-    description: "Deep analytical reasoning, mathematical proof checking, adversarial critique, blind outside-the-box paradigm generation, champion concept & paper-style mathematical synthesis, and macro boundary challenging."
-    max_calls_per_cycle: 8
-    roles:
-      - "proposer-theorist"
-      - "validity-challenger"
-      - "blind-overseer"
-      - "mentor-supervisor"
-      - "outside-the-box-thinker"
-      - "concept-explainer"
-
+    description: "Strongest reasoning tier for architecture, hypothesis synthesis, critique, blind exploration, and explanation."
+    copilot_models:
+      - "Claude Opus 4.6 (copilot)"
+      - "GPT-5.4 (copilot)"
+      - "Gemini 2.5 Pro (copilot)"
+      - "Auto (copilot)"
+      - "auto"
   flash:
-    provider_equivalents:
-      copilot:
-        - "Copilot Fusion (copilot)"
-        - "copilot-fusion"
-        - "Gemini 4 Neon (copilot)"
-        - "gemini-4-neon"
-        - "Gemini 4 Carbon (copilot)"
-        - "gemini-4-carbon"
-        - "Claude Sonnet 5.5 (copilot)"
-        - "claude-sonnet-5.5"
-        - "Auto (copilot)"
-        - "auto"
-      antigravity: "flash"
-      claude_code: "sonnet"
-      codex_cursor: "standard_coding"
-    description: "Fast, reliable software engineering, modular method implementation (vN.py), unit tests, project onboarding, and catalog curation."
-    max_calls_per_cycle: 15
-    roles:
-      - "init-research-project"
-      - "overnight-ratchet"
-      - "implementation-engineer"
-      - "catalog-curator"
-
-  flash_lite:
-    provider_equivalents:
-      copilot:
-        - "Copilot Fusion (copilot)"
-        - "copilot-fusion"
-        - "Gemini 4 Hydrogen (copilot)"
-        - "gemini-4-hydrogen"
-        - "Claude Haiku 5.5 (copilot)"
-        - "claude-haiku-5.5"
-        - "Auto (copilot)"
-        - "auto"
-      antigravity: "flash_lite"
-      claude_code: "haiku"
-      codex_cursor: "lightweight"
-    description: "Lightweight log triage and status summarization only after deterministic scripts report a non-zero exit."
-    script_first: true
-    max_calls_per_cycle: 20
-    roles:
-      - "scheduler-monitor"
-      - "log-triager"
+    description: "Fast implementation and telemetry lookup tier."
+    copilot_models:
+      - "Claude Sonnet 4.6 (copilot)"
+      - "GPT-5.4-mini (copilot)"
+      - "Gemini 2.5 Flash (copilot)"
+      - "Auto (copilot)"
+      - "auto"
 
 copilot_agents:
-  init-research-project:
-    file: ".github/agents/init-research-project.agent.md"
-    tier: "flash"
-    user_invocable: true
-    reasoning_effort: "high"
-    model:
-      - "Copilot Fusion (copilot)"
-      - "copilot-fusion"
-      - "Gemini 4 Neon (copilot)"
-      - "gemini-4-neon"
-      - "Gemini 4 Carbon (copilot)"
-      - "gemini-4-carbon"
-      - "Claude Sonnet 5.5 (copilot)"
-      - "claude-sonnet-5.5"
-      - "Auto (copilot)"
-      - "auto"
-
-  overnight-ratchet:
-    file: ".github/agents/overnight-ratchet.agent.md"
-    tier: "flash"
-    user_invocable: true
-    reasoning_effort: "high"
-    model:
-      - "Copilot Fusion (copilot)"
-      - "copilot-fusion"
-      - "Gemini 4 Neon (copilot)"
-      - "gemini-4-neon"
-      - "Gemini 4 Carbon (copilot)"
-      - "gemini-4-carbon"
-      - "Claude Sonnet 5.5 (copilot)"
-      - "claude-sonnet-5.5"
-      - "Auto (copilot)"
-      - "auto"
-
-  mentor-supervisor:
-    file: ".github/agents/mentor-supervisor.agent.md"
+  research-driver:
+    file: ".github/agents/research-driver.agent.md"
     tier: "pro"
     user_invocable: true
     reasoning_effort: "high"
+    agents:
+      - "scientific-reviewer"
+      - "outside-the-box-thinker"
+      - "concept-explainer"
     model:
-      - "Copilot Fusion (copilot)"
-      - "copilot-fusion"
-      - "Gemini 4 Neon (copilot)"
-      - "gemini-4-neon"
-      - "Claude Sonnet 5.5 (copilot)"
-      - "claude-sonnet-5.5"
-      - "GPT-6.2 Sol (copilot)"
-      - "gpt-6.2-sol"
+      - "Claude Opus 4.6 (copilot)"
+      - "GPT-5.4 (copilot)"
+      - "Gemini 2.5 Pro (copilot)"
       - "Auto (copilot)"
       - "auto"
 
-  proposer-theorist:
-    file: ".github/agents/proposer-theorist.agent.md"
+  scientific-reviewer:
+    file: ".github/agents/scientific-reviewer.agent.md"
     tier: "pro"
     user_invocable: false
     reasoning_effort: "high"
     model:
-      - "Copilot Fusion (copilot)"
-      - "copilot-fusion"
-      - "Gemini 4 Neon (copilot)"
-      - "gemini-4-neon"
-      - "Claude Sonnet 5.5 (copilot)"
-      - "claude-sonnet-5.5"
-      - "GPT-6.2 Sol (copilot)"
-      - "gpt-6.2-sol"
-      - "Auto (copilot)"
-      - "auto"
-
-  validity-challenger:
-    file: ".github/agents/validity-challenger.agent.md"
-    tier: "pro"
-    user_invocable: false
-    reasoning_effort: "high"
-    model:
-      - "Copilot Fusion (copilot)"
-      - "copilot-fusion"
-      - "Gemini 4 Neon (copilot)"
-      - "gemini-4-neon"
-      - "Claude Sonnet 5.5 (copilot)"
-      - "claude-sonnet-5.5"
-      - "GPT-6.2 Sol (copilot)"
-      - "gpt-6.2-sol"
-      - "Auto (copilot)"
-      - "auto"
-
-  blind-overseer:
-    file: ".github/agents/blind-overseer.agent.md"
-    tier: "pro"
-    user_invocable: false
-    reasoning_effort: "high"
-    model:
-      - "Copilot Fusion (copilot)"
-      - "copilot-fusion"
-      - "Gemini 4 Neon (copilot)"
-      - "gemini-4-neon"
-      - "Claude Sonnet 5.5 (copilot)"
-      - "claude-sonnet-5.5"
-      - "GPT-6.2 Sol (copilot)"
-      - "gpt-6.2-sol"
+      - "Claude Opus 4.6 (copilot)"
+      - "GPT-5.4 (copilot)"
+      - "Gemini 2.5 Pro (copilot)"
       - "Auto (copilot)"
       - "auto"
 
@@ -190,14 +54,9 @@ copilot_agents:
     user_invocable: false
     reasoning_effort: "high"
     model:
-      - "Copilot Fusion (copilot)"
-      - "copilot-fusion"
-      - "Gemini 4 Neon (copilot)"
-      - "gemini-4-neon"
-      - "Claude Sonnet 5.5 (copilot)"
-      - "claude-sonnet-5.5"
-      - "GPT-6.2 Sol (copilot)"
-      - "gpt-6.2-sol"
+      - "Claude Opus 4.6 (copilot)"
+      - "GPT-5.4 (copilot)"
+      - "Gemini 2.5 Pro (copilot)"
       - "Auto (copilot)"
       - "auto"
 
@@ -207,13 +66,22 @@ copilot_agents:
     user_invocable: false
     reasoning_effort: "high"
     model:
-      - "Copilot Fusion (copilot)"
-      - "copilot-fusion"
-      - "Gemini 4 Neon (copilot)"
-      - "gemini-4-neon"
-      - "Claude Sonnet 5.5 (copilot)"
-      - "claude-sonnet-5.5"
-      - "GPT-6.2 Sol (copilot)"
-      - "gpt-6.2-sol"
+      - "Claude Opus 4.6 (copilot)"
+      - "GPT-5.4 (copilot)"
+      - "Gemini 2.5 Pro (copilot)"
       - "Auto (copilot)"
       - "auto"
+
+legacy_role_aliases:
+  init-research-project: research-driver
+  overnight-ratchet: research-driver
+  mentor-supervisor: research-driver
+  proposer-theorist: research-driver
+  research_driver: research-driver
+  validity-challenger: scientific-reviewer
+  validity_challenger: scientific-reviewer
+  blind-overseer: scientific-reviewer
+  blind_overseer: scientific-reviewer
+  scientific_reviewer: scientific-reviewer
+  outside_the_box_thinker: outside-the-box-thinker
+  concept_explainer: concept-explainer

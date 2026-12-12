@@ -1,58 +1,23 @@
 {
-  "schema": "research-team-topologies-v1",
+  "schema": "research-team-topologies-v2",
   "default_topology": "pipeline",
   "topologies": {
     "pipeline": {
-      "name": "Functional Pipeline with Fresh-Context Challenger & Blind Overseer (Recommended v1 Default)",
-      "description": "Lean, high-rigor workflow: one Proposer/Implementer drafts the candidate, a fresh-context Challenger audits pre-compute validity, frozen Python code executes the funnel and reference replay, and a fresh-context Blind Overseer audits claims and anomalies.",
+      "name": "Four-Role Context-Boundary Pipeline (Default v2.7+)",
+      "description": "Lean 4-role workflow: research-driver orchestrates intake, hypotheses, and frozen Python ratchet execution; scientific-reviewer runs fresh-context critique and blind post-promotion audit; outside-the-box-thinker breaks plateaus blindly; concept-explainer authors scoped two-layer explanations.",
       "roles": [
-        {"role": "mentor_supervisor", "tier": "pro", "context": "main_or_subagent", "stage": "intake_boundary_challenge_and_handoff"},
-        {"role": "outside_the_box_thinker", "tier": "pro", "context": "fresh_blind_subagent", "stage": "plateau_or_periodic_paradigm_shift"},
-        {"role": "proposer_theorist", "tier": "pro", "context": "main", "stage": "hypothesize_and_concede"},
-        {"role": "validity_challenger", "tier": "pro", "context": "fresh_subagent", "stage": "pre_compute_critique"},
-        {"role": "implementation_engineer", "tier": "flash", "context": "main", "stage": "implement_and_preflight"},
-        {"role": "executable_gate_runner", "tier": "deterministic_script", "context": "script", "stage": "evaluate_and_replay"},
-        {"role": "concept_explainer", "tier": "pro", "context": "fresh_subagent", "stage": "post_champion_concept_and_math_explanation"},
-        {"role": "blind_overseer", "tier": "pro", "context": "fresh_subagent", "stage": "post_gate_audit"}
-      ]
-    },
-    "competing_squads": {
-      "name": "Competing Parallel Squads (Tracks H, O, R)",
-      "description": "Three parallel Proposer/Implementer subagents each own one portfolio track (Track H: Champion Continuation, Track O: Internal/Structural, Track R: Literature Mechanism), all gated by the shared Fresh-Context Challenger, Frozen Executable Gate, and Blind Overseer.",
-      "roles": [
-        {"role": "mentor_supervisor", "tier": "pro", "context": "main", "stage": "portfolio_orchestration_and_boundary_challenge"},
-        {"role": "outside_the_box_thinker", "tier": "pro", "context": "fresh_blind_subagent", "stage": "plateau_or_periodic_paradigm_shift"},
-        {"role": "squad_h_continuation", "tier": "pro", "context": "subagent_branch", "stage": "hypothesize_and_implement"},
-        {"role": "squad_o_structural", "tier": "pro", "context": "subagent_branch", "stage": "hypothesize_and_implement"},
-        {"role": "squad_r_literature", "tier": "pro", "context": "subagent_branch", "stage": "hypothesize_and_implement"},
-        {"role": "validity_challenger", "tier": "pro", "context": "fresh_subagent", "stage": "pre_compute_critique"},
-        {"role": "executable_gate_runner", "tier": "deterministic_script", "context": "script", "stage": "evaluate_and_replay"},
-        {"role": "concept_explainer", "tier": "pro", "context": "fresh_subagent", "stage": "post_champion_concept_and_math_explanation"},
-        {"role": "blind_overseer", "tier": "pro", "context": "fresh_subagent", "stage": "post_gate_audit"}
-      ]
-    },
-    "dialectical_pair": {
-      "name": "Adversarial Dialectical Debate Pair",
-      "description": "Iterative Proposer <-> Challenger debate (up to 3 challenge/concession rounds) for mathematically subtle domains before any code is submitted to compute.",
-      "max_debate_rounds": 3,
-      "roles": [
-        {"role": "mentor_supervisor", "tier": "pro", "context": "main", "stage": "boundary_challenge_and_escalation"},
-        {"role": "outside_the_box_thinker", "tier": "pro", "context": "fresh_blind_subagent", "stage": "plateau_or_periodic_paradigm_shift"},
-        {"role": "proposer_theorist", "tier": "pro", "context": "subagent", "stage": "dialectical_loop"},
-        {"role": "validity_challenger", "tier": "pro", "context": "fresh_subagent", "stage": "dialectical_loop"},
-        {"role": "implementation_engineer", "tier": "flash", "context": "main", "stage": "implement_and_preflight"},
-        {"role": "executable_gate_runner", "tier": "deterministic_script", "context": "script", "stage": "evaluate_and_replay"},
-        {"role": "concept_explainer", "tier": "pro", "context": "fresh_subagent", "stage": "post_champion_concept_and_math_explanation"},
-        {"role": "blind_overseer", "tier": "pro", "context": "fresh_subagent", "stage": "post_gate_audit"}
+        {"role": "research-driver", "tier": "pro", "context": "main", "stage": "intake_propose_implement_and_ratchet"},
+        {"role": "scientific-reviewer", "tier": "pro", "context": "fresh_subagent", "stage": "pre_compute_critique_and_blind_audit"},
+        {"role": "outside-the-box-thinker", "tier": "pro", "context": "fresh_blind_subagent", "stage": "plateau_or_periodic_paradigm_shift"},
+        {"role": "concept-explainer", "tier": "pro", "context": "fresh_scoped_subagent", "stage": "post_champion_concept_and_math_explanation"}
       ]
     },
     "solo_sequential": {
-      "name": "Solo Agent Sequential Role-Hats (Single-Agent CLI Fallback)",
-      "description": "For environments without subagent spawning: a single agent steps through each role checklist sequentially, writing the mandatory JSON artifacts (challenge, concession, preflight, replay, blind_audit) enforced by governance_gate.py.",
+      "name": "Solo Agent Sequential Fallback",
+      "description": "Single-agent execution walking sequentially through driver, reviewer, blind-thinker, and explainer checkpoints gated by CLI records.",
       "roles": [
-        {"role": "all_roles_sequential", "tier": "inherit", "context": "main_sequential", "stage": "artifact_gated_all"}
+        {"role": "research-driver", "tier": "inherit", "context": "main_sequential", "stage": "artifact_gated_all"}
       ]
     }
   }
 }
-

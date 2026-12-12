@@ -12,7 +12,7 @@ repository-code: "https://github.com/Nimatashakor/Researcher-Framework-Dist"
 url: "https://github.com/Nimatashakor/Researcher-Framework-Dist"
 license: PolyForm-Noncommercial-1.0.0
 license-url: "https://github.com/Nimatashakor/Researcher-Framework-Dist/blob/main/LICENSE"
-version: "2.6.0"
+version: "2.7.0"
 date-released: "2026-12-12"
 keywords:
   - autonomous-research

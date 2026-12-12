@@ -6,5 +6,10 @@ __pycache__/
 research/browser/
 research/browser_synced/
 research/current/index.json
+research/tickets/
+.research/browser/
+.research/browser_synced/
+.research/current/index.json
+.research/tickets/
 outputs/
 temp/

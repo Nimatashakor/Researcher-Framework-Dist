@@ -2,8 +2,7 @@
 set -euo pipefail
 
 # Generalized Slurm Submission Launcher for ResearcherArchitecture
-# Supports GPU/DDP/Singularity/virtualenv execution and CPU-shard dependency chains.
-# Supports --dry-run for static verification on machines without Slurm.
+# Supports greenfield method steps and async --execute-ticket external evaluation jobs.
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 if [[ "$(basename "$SCRIPT_DIR")" == "tools" ]]; then
@@ -20,6 +19,7 @@ NO_REBUILD=0
 STRICT_SEALED_GATE=${STRICT_SEALED_GATE:-0}
 METHOD_ID="BASELINE-1"
 CLI_METHOD_SET=0
+TICKET_PATH=""
 
 while (($#)); do
   case "$1" in
@@ -29,6 +29,9 @@ while (($#)); do
     --method)
       if (($# < 2)); then echo "Missing value for --method" >&2; exit 2; fi
       METHOD_ID="$2"; CLI_METHOD_SET=1; shift 2 ;;
+    --execute-ticket)
+      if (($# < 2)); then echo "Missing value for --execute-ticket" >&2; exit 2; fi
+      TICKET_PATH="$2"; shift 2 ;;
     --no-rebuild) NO_REBUILD=1; shift ;;
     --strict-sealed-gate) STRICT_SEALED_GATE=1; shift ;;
     --dry-run) DRY_RUN=1; shift ;;
@@ -36,8 +39,8 @@ while (($#)); do
   esac
 done
 
-if [[ "$DRY_RUN" == "0" && "$CLI_METHOD_SET" == "0" ]]; then
-  echo "Error: --method <METHOD_ID> is required when submitting a live Slurm job." >&2
+if [[ "$DRY_RUN" == "0" && "$CLI_METHOD_SET" == "0" && -z "$TICKET_PATH" ]]; then
+  echo "Error: --method <METHOD_ID> or --execute-ticket <TICKET> is required for Slurm submission." >&2
   exit 2
 fi
 
@@ -59,7 +62,9 @@ if [[ -z "${HPC_HOST:-}" && "$DRY_RUN" == "0" ]]; then
   mkdir -p "$LOG_DIR" 2>/dev/null || true
 fi
 
-if [[ "$CLI_METHOD_SET" == "1" ]]; then
+if [[ -n "$TICKET_PATH" ]]; then
+  JOB_NAME="research_ticket"
+elif [[ "$CLI_METHOD_SET" == "1" ]]; then
   JOB_NAME="research_${METHOD_ID}"
 else
   JOB_NAME="${JOB_NAME:-research_${METHOD_ID}}"
@@ -78,12 +83,15 @@ if [[ -z "${PYTHON_BIN:-}" || "${PYTHON_BIN}" == "python3" ]]; then
   fi
 fi
 OMP_NUM_THREADS="${OMP_NUM_THREADS:-1}"
-EVAL_EXTRA_ARGS=""
-if [[ "$NO_REBUILD" == "1" ]]; then
-  EVAL_EXTRA_ARGS="${EVAL_EXTRA_ARGS} --no-rebuild"
+
+EVAL_CMD="\"${SLURM_PY:-$PYTHON_BIN}\" -m research_arch.cli step \"${METHOD_ID}\" --root \"${TARGET_ROOT}\""
+if [[ -n "$TICKET_PATH" ]]; then
+  EVAL_CMD="\"${SLURM_PY:-$PYTHON_BIN}\" -m research_arch.cli step --execute-ticket \"${TICKET_PATH}\" --root \"${TARGET_ROOT}\""
+elif [[ "$NO_REBUILD" == "1" ]]; then
+  EVAL_CMD="\"${SLURM_PY:-$PYTHON_BIN}\" -m research_arch.cli evaluate \"${METHOD_ID}\" --root \"${TARGET_ROOT}\" --no-rebuild"
 fi
-if [[ "$STRICT_SEALED_GATE" == "1" ]]; then
-  EVAL_EXTRA_ARGS="${EVAL_EXTRA_ARGS} --strict-sealed-gate"
+if [[ -z "$TICKET_PATH" && "$STRICT_SEALED_GATE" == "1" ]]; then
+  EVAL_CMD="${EVAL_CMD} --strict-sealed-gate"
 fi
 
 SBATCH_LINES=("#SBATCH -J ${JOB_NAME}" "#SBATCH --cpus-per-task=${CPUS}" "#SBATCH --mem=${MEM}" "#SBATCH --time=${TIME}")
@@ -121,13 +129,12 @@ set -euo pipefail
 mkdir -p "${LOG_DIR}"
 cd "${TARGET_ROOT}"
 export OMP_NUM_THREADS="${OMP_NUM_THREADS}"
-export PYTHONPATH="${TARGET_ROOT}/src\${PYTHONPATH:+:\$PYTHONPATH}"
+if [[ -d "${TARGET_ROOT}/src" ]]; then
+  export PYTHONPATH="${TARGET_ROOT}/src\${PYTHONPATH:+:\$PYTHONPATH}"
+fi
 ${ENV_SETUP_BLOCK}
-echo "[Stage 1] Running pre-compute & numerical preflight for ${METHOD_ID}..."
-${EXEC_PREFIX}"${SLURM_PY}" -m research_arch.governance_gate preflight --root "${TARGET_ROOT}" --method "${METHOD_ID}"
-
-echo "[Stage 2/3] Running progressive funnel & independent reference replay for ${METHOD_ID}..."
-${EXEC_PREFIX}"${SLURM_PY}" -m research_arch.governance_gate evaluate --root "${TARGET_ROOT}" --method "${METHOD_ID}"${EVAL_EXTRA_ARGS}
+echo "[Research Arch] Dispatching evaluation via unified research_arch.cli..."
+${EXEC_PREFIX}${EVAL_CMD}
 EOF
 
 if [[ "$DRY_RUN" == "1" ]]; then

@@ -8,7 +8,7 @@
 
 - **Pre-Compiled Native Engine & Zero Clutter**: Core gates, ledger, replay worker, CLI, web assets, and reference manuals are compiled into native Cython `.so`/`.pyd` wheels under [`vendor/wheels/`](vendor/wheels/) with full IDE `.pyi` stubs under [`typings/`](typings/). Your workspace starts clean (`awaiting_onboarding`) containing only your domain code (`src/<your_pkg>/`).
 - **Offline & Air-Gapped Ready**: `catalog.sh` / `catalog.ps1` / `catalog.cmd` automatically bootstrap `.venv` offline directly from `vendor/wheels/` with zero external PyPI calls or API keys required. *(This release bundles the Windows `win_amd64` `cp311-abi3` compiled wheel; on Linux or macOS, build a matching wheel from `Researcher-Framework-Dev` via `python3 tools/build_cython_wheels.py --out-dir dist/wheels` and drop it into `vendor/wheels/`.)*
-- **Multi-Harness Agent Native**: Ready for **Google Antigravity** ([`.agents/skills/`](.agents/skills/)), **GitHub Copilot & Copilot CLI** ([`.github/copilot-instructions.md`](.github/copilot-instructions.md), [`.github/agents/`](.github/agents/), [`.github/hooks/safety.json`](.github/hooks/safety.json)), **Claude Code / Cursor / Codex / Windsurf** ([`AGENTS.md`](AGENTS.md), [`skills/`](skills/)), and standalone terminal CLI.
+- **Multi-Harness Agent Native**: Ready for **Google Antigravity** ([`.agents/skills/`](.agents/skills/)), **GitHub Copilot & Copilot CLI** ([`.github/copilot-instructions.md`](.github/copilot-instructions.md), [`.github/agents/`](.github/agents/), [`.github/hooks/safety.json`](.github/hooks/safety.json)), **Claude Code / Cursor / Codex / Windsurf** ([`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md), [`.claude/skills/`](.claude/skills/)), and standalone terminal CLI.
 
 ---
 
@@ -37,7 +37,7 @@ Available `--domain-template` presets:
 ```bash
 bash catalog.sh new-app   --project-id my-study   --title "My Research Study"   --goal "Maximize out-of-sample generalization with zero constraint regressions."   --domain-template timeseries_walkforward   --direction maximize
 ```
-Or run interactive wizard mode (`bash catalog.sh new-app --wizard`) or ask your AI agent using the `init-research-project` skill.
+Or run interactive wizard mode (`bash catalog.sh new-app --wizard`) or attach to an existing brownfield repository via isolated `.research/` sidecar (`bash catalog.sh init --attach --project-id my-study --goal "..." --eval-cmd '[...]'`), warm-start with `init --ingest-background` + `inspect --context QUERY`, or ask your AI agent using the `research-driver` skill.
 
 ### 3. Seal External Datasets & Freeze Zone 1
 Optionally seal real external CSV/JSONL/Parquet datasets outside the agent-readable holdout tree:
@@ -73,7 +73,7 @@ If you use `Researcher Framework` in academic or non-commercial research, please
   title        = {{Researcher Framework}: Self-Contained Multi-Agent Scientific and Engineering Research Framework},
   year         = {2026},
   month        = dec,
-  version      = {2.6.0},
+  version      = {2.7.0},
   license      = {PolyForm-Noncommercial-1.0.0},
   url          = {https://github.com/Nimatashakor/Researcher-Framework-Dist}
 }

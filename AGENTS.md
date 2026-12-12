@@ -9,8 +9,8 @@ These instructions govern all AI coding and research agents operating in this co
    bash catalog.sh next --json
    ```
    *(Or `bash catalog.sh intake --compact --json`; on Windows PowerShell use `.\catalog.ps1 next --json`; inspect `bash catalog.sh insights` for persistent cross-round memory.)*
-2. **If `state == "awaiting_onboarding"`**: Do NOT run `gate-check`, `evaluate`, or `scaffold-method` yet. Activate [`init-research-project`](.agents/skills/init-research-project/SKILL.md), align with the researcher on splits, constraints, and baseline, and run `bash catalog.sh new-app ... --preset <auto|simulation_control|timeseries_walkforward|ml_empirical|empirical_cohort_cv>`.
-3. **Unattended Overnight Loop (`program.md`)**: After onboarding and `gate-check`, consult `program.md` (`bash catalog.sh charter`) and activate [`overnight-ratchet`](.agents/skills/overnight-ratchet/SKILL.md). Continue autonomously until `stop-check` reports `"should_stop": true`.
+2. **If `state == "awaiting_onboarding"`**: Do NOT run `gate-check`, `evaluate`, or `scaffold` yet. Activate [`research-driver`](.agents/skills/research-driver/SKILL.md), align with the researcher on splits, constraints, and baseline, and run `bash catalog.sh init ... --preset <auto|simulation_control|timeseries_walkforward|ml_empirical|empirical_cohort_cv>` (or `init --attach ...` for brownfield `.research/` sidecars).
+3. **Unattended Overnight Loop (`program.md`)**: After onboarding and `gate-check`, consult `program.md` (`bash catalog.sh charter`) and drive [`research-driver`](.agents/skills/research-driver/SKILL.md) until `stop-check` reports `"should_stop": true`.
 4. **Token Hygiene**: Never read `.venv/`, `vendor/`, `research/browser/`, `~/.research_arch/vaults/`, or raw `research/current/index.json` directly. Prefer `intake --compact --json` (and `intake --compact --since <CURSOR> --json` on subsequent rounds) with on-demand `compare <ID> --json` and `show <ID> --json` over repeated full snapshots; keep `vision-brief` and `explain-brief <ID>` strictly isolated from general intake.
 
 ## 2. Three-Zone Immutability, Splits & Scientific Authority
@@ -25,15 +25,14 @@ These instructions govern all AI coding and research agents operating in this co
 ## 3. Dialectical Multi-Agent Peer Review & Isolation Rules
 
 Consult [`configs/agent_teams/topologies.json`](configs/agent_teams/topologies.json) and [`configs/agent_teams/model_routing.yaml`](configs/agent_teams/model_routing.yaml):
-- [`proposer-theorist`](.agents/skills/proposer-theorist/SKILL.md) (`pro`): Balanced H (refine leader), O (simplify/fix), and R (new concept) formulations; author responses (`record-response`).
-- [`validity-challenger`](.agents/skills/validity-challenger/SKILL.md) (`pro`, fresh context): Pre-compute validity/boundary critiques (`record-critique`). Critical critiques block `preflight`/`evaluate` until resolved.
-- [`blind-overseer`](.agents/skills/blind-overseer/SKILL.md) (`pro`, fresh context): Post-gate subgroup/tail/claim audit (`record-blind-audit`).
-- [`mentor-supervisor`](.agents/skills/mentor-supervisor/SKILL.md) (`pro`): Stagnation triage, `set-aside-assumption` for stale `agent_assumed` `zone3_guideline` heuristics, `incubate` seeding, `escalate-constraint` for `user_locked` blockers.
-- [`outside-the-box-thinker`](.agents/skills/outside-the-box-thinker/SKILL.md) (`pro`, **STRICT BLIND ISOLATION**): Reads **only** `bash catalog.sh vision-brief` (never methods, scores, critiques, `Ideas.md`, or `assumptions.json`) when `stop-check` flags `outside_box_review_due`.
-- [`concept-explainer`](.agents/skills/concept-explainer/SKILL.md) (`pro`, **STRICT SCOPED ISOLATION**): Reads **only** `bash catalog.sh explain-brief <ID>` (plus `ask-clarification`) for each `qualified_champion` and records two-layer plain-language + LaTeX math explanations (`record-explanation`).
+- **`research-driver`** ([SKILL](.agents/skills/research-driver/SKILL.md)): Primary orchestrator combining initialization (`init`), brownfield `.research/` sidecar attach, hypothesis synthesis (Tracks H/O/R), implementation, and ratchet execution (`step` / `batch`).
+- **`scientific-reviewer`** ([SKILL](.agents/skills/scientific-reviewer/SKILL.md), `pro`, fresh context): Pre-compute validity critique/clearance (`review critique` / `clearance`) and post-promotion blind methodology audit (`review blind-audit`).
+- **`outside-the-box-thinker`** ([SKILL](.agents/skills/outside-the-box-thinker/SKILL.md), `pro`, **STRICT BLIND ISOLATION**): Reads **only** `vision-brief` when `outside_box_review_due` triggers.
+- **`concept-explainer`** ([SKILL](.agents/skills/concept-explainer/SKILL.md), `pro`, **STRICT SCOPED ISOLATION**): Reads **only** `explain-brief <ID>` (plus `ask-clarification`) for promoted champions and records two-layer plain-language + LaTeX math explanations.
 
 ## 4. Compute & Standardized Reporting Order
 
-- Run `bash catalog.sh gate-check` before compute batches; dispatch heavy jobs via `tools/slurm_submit.sh --method <ID> --no-rebuild` (Slurm) or `python -m research_arch.scheduler.local_ws_runner` (workstation pool), and pull remote results with `bash catalog.sh sync pull`.
+- Run `bash catalog.sh gate-check` before compute batches; dispatch heavy jobs via `tools/slurm_submit.sh --method <ID> --no-rebuild` (or `--execute-ticket <ID>`) or `python -m research_arch.scheduler.local_ws_runner`, and pull/export bundles via pure-Python `bash catalog.sh sync <export|pull|fetch>`.
+- Brownfield sidecar workflow: `init --attach`, `init --ingest-background`, `inspect --context QUERY`, `step --emit-job`, `step --execute-ticket`, `step --ingest-receipt`, `monitor --queue-watch`.
 - End every research cycle report in this exact 7-section order:
   **1. State -> 2. Execution -> 3. Dialectics -> 4. Evidence -> 5. Frontier -> 6. Changes -> 7. Next action**.

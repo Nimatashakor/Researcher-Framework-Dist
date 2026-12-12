@@ -19,11 +19,11 @@ A single virtual environment lives at the repository root (`.venv`), created str
 ## Line Endings & Cross-Platform Determinism
 
 - Always pass `newline="\n"` when calling `.write_text(..., encoding="utf-8")` so Windows checkouts never introduce CRLF hash drift against Zone 1 (`research/pipeline_lock.json`) or Zone 2 (`evidence.json`).
-- Keep `catalog_core.digest()` raw-byte consistent so portable ZIP exports (`tools/sync/Update-Catalog.ps1` `Get-FileHash`) verify identically across platforms.
+- Keep `catalog_core.digest()` raw-byte consistent so portable ZIP exports (`catalog sync` (Update-Catalog.ps1` `Get-FileHash`) verify identically across platforms.
 - Never shell out to `bash` or `python3` in cross-platform Python modules or tests when `sys.executable -m research_arch.cli` works natively on both Windows and POSIX.
 
 ## Three-Zone Immutability
 
-- **Zone 1** (`compiled `research_arch.governance_gate` module`, `compiled `research_arch._eval_worker` module`, `src/<project_pkg>/adapters/`, `compiled `research_arch.scheduler.compute_gate` module`, `docs/scientific_contract.md`): frozen during research cycles.
+- **Zone 1** (compiled `research_arch.governance_gate` module, compiled `research_arch._eval_worker` module, `src/<project_pkg>/adapters/`, compiled `research_arch.scheduler.compute_gate` module, `docs/scientific_contract.md`): frozen during research cycles.
 - **Zone 2** (`src/<project_pkg>/methods/<slug>/vN.py`): immutable once Stage 2/3 evaluation runs.
 - **Zone 3** (`src/<project_pkg>/methods/<slug>/` drafts): mutable sandbox; always return plain Python primitives (`list[float]` via `.tolist()` when using NumPy) and never mutate input `case` dictionaries.
